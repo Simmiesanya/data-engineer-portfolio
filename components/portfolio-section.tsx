@@ -2,64 +2,64 @@ import { ExternalLink, Code } from 'lucide-react'
 
 const projects = [
   {
-    title: 'School Attendance Data Mart: Incremental ETL Pipeline',
+    title: 'School Attendance Data Mart – Incremental ETL Pipeline',
     description: 'Built an automated, incremental ETL pipeline using Apache Airflow and SQLite that ingests daily CSV snapshots into a star-schema data mart. Raw data is fully refreshed, deduplicated in staging via INSERT OR IGNORE, and loaded into dimension and fact tables with daily delta logic based on snapshot dates. The system intelligently appends only the next day\'s records after the last fact entry, ensuring efficiency and auditability. Overcame SQLite upsert limitations and Windows-Airflow incompatibility using WSL2 for robust orchestration.',
-    reportUrl: '#',
-    codeUrl: '#'
+    reportUrl: 'https://github.com/Simmiesanya/newglobe-pupil-datamart.git',
+    codeUrl: 'https://github.com/Simmiesanya/newglobe-pupil-datamart.git'
   },
   {
     title: 'THE VICTOR OSIMHEN QUESTION: WHICH OF EUROPE\'S HEAVYWEIGHTS DOES HE FIT BEST?',
     description: 'This project is aimed at shedding light into the transfer saga surrounding the red hot Nigerian international victor Osimhen, comparing his potential destinations by play style and compatibility.',
-    reportUrl: '#',
-    codeUrl: '#'
+    reportUrl: 'https://medium.com/@simmiesanya76/the-victor-osimhen-question-which-of-europes-heavyweight-does-he-fit-best-bb2d1205cf61',
+    codeUrl: 'https://github.com/Simmiesanya/Victor-Osimhen-Transfer-Code.git'
   },
   {
     title: 'TRANSFER RECORD OF EPL TOP 6 TEAMS (2012/2013 to 2022/2023)',
     description: 'The aim of this project is to shed light into the transfer expenditure of Premier League\'s Top 6 Clubs and how spending billions of Euros has helped bring success to each club in the last 10 years.',
-    reportUrl: '#',
-    codeUrl: '#'
+    reportUrl: 'https://medium.com/@simmiesanya76/transfer-record-of-epl-top-6teams-2012-2013-2022-2023-c015be922db9',
+    codeUrl: 'https://github.com/Simmiesanya/EPL-Transfers-12-13---22-23'
   },
   {
     title: '2023 EPL Exploratory Analysis',
     description: 'This exploratory analysis looks to take readers through the drama, excellence and disappointments of the 2022 EPL season using insightful charts',
-    reportUrl: '#',
-    codeUrl: '#'
+    reportUrl: 'https://medium.com/@simmiesanya76/2022-2023-epl-exploratory-analysis-e2bbd2d65fe1',
+    codeUrl: 'https://github.com/Simmiesanya/Data-Analysis-Using-Python'
   },
   {
     title: '2022 FIFA WORLDCUP IN 5 MINUTES',
     description: 'This exploratory analysis looks to throw spotlight into the just concluded Fifa Worldcup, ranging from goalscorers to goalkeepers performances',
-    reportUrl: '#',
-    codeUrl: '#'
+    reportUrl: 'https://medium.com/@simmiesanya76/2022-world-cup-exploratory-analysis-3dff15154289',
+    codeUrl: 'https://medium.com/@simmiesanya76/2022-world-cup-exploratory-analysis-3dff15154289'
   },
   {
     title: 'Erling Haaland: The Exception',
     description: 'An Exploratory Data Analysis on the impressive performance of the boy wonder, Erling Haaland, after 8 games in the EPL in comparison to other great players in the past seasons. Tools Used Python for Web scraping and data cleaning Power BI for Data Visualization',
-    reportUrl: '#',
-    codeUrl: '#'
+    reportUrl: 'https://medium.com/@simmiesanya76/erling-haaland-the-exception-a10aa7480acc',
+    codeUrl: 'https://github.com/Simmiesanya/GettingFootballDataUsingPython/tree/main'
   },
   {
     title: 'Sentiment Analysis of Tweets on Thomas Tuchel Sack by Chelsea',
     description: 'This project focused on the buzz that surrounded Thomas Tuchel\'s rather acrimonious sack by Chelsea. The Sentiment analysis was done using Natural language processing. Tools used: Python for web scraping, data cleaning and NLP Power BI for Data Visualization',
-    reportUrl: '#',
-    codeUrl: '#'
+    reportUrl: 'https://medium.com/@simmiesanya76/sentiment-analysis-for-tweets-on-thomas-tuchels-dismissal-from-chelsea-205914e56a2b',
+    codeUrl: 'https://github.com/Simmiesanya/Tweet-Scrape-and-Sentiment-Analysis'
   },
   {
     title: 'World Life Expectancy Data Analysis and Visualization',
     description: 'This is an interactive dashboard that aimes to help the reader/viewer see the trends of life expectancy using various metrics such as year, country, region or Continent. Tools used: Excel for Data Mining, Python for Data cleaning, Tableau for Data Visualization',
-    reportUrl: '#',
-    codeUrl: '#'
+    reportUrl: 'https://medium.com/@simmiesanya76/life-expectancy-data-visualization-91e9bdefcb9a',
+    codeUrl: 'https://lnkd.in/dmYiS-9v'
   },
   {
     title: 'Scrapping Data from website using BeautifulSoup',
     description: 'Beautiful Soup is a Python library for pulling data out of HTML and XML files. It works with your favorite parser to provide idiomatic ways of navigating, searching, and modifying the parse tree. In this project, i scraped premier league data from fbref using beautifulsoup.',
-    reportUrl: '#',
-    codeUrl: '#'
+    reportUrl: 'https://github.com/Simmiesanya/GettingFootballDataUsingPython.git',
+    codeUrl: 'https://github.com/Simmiesanya/GettingFootballDataUsingPython.git'
   },
   {
     title: '2021/2022 UEFA Champions League Analysis and Visualization',
     description: 'An Exploratory analysis of the 2021/2022 Uefa Champions League Season which saw annual favourite, Real Madrid become champions yet again at the expense of the Merseyside Reds.',
-    reportUrl: '#',
-    codeUrl: '#'
+    reportUrl: 'https://www.linkedin.com/posts/similoluwa-sanya-5295521a7_i-created-this-ucl-data-visualization-using-activity-6963803485184102401-1WU5?utm_source=share&utm_medium=member_desktop',
+    codeUrl: 'https://www.linkedin.com/posts/similoluwa-sanya-5295521a7_i-created-this-ucl-data-visualization-using-activity-6963803485184102401-1WU5?utm_source=share&utm_medium=member_desktop'
   }
 ]
 
