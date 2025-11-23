@@ -31,6 +31,9 @@ const coreStrengths = [
 const tools = [
   'Google Cloud Platform',
   'Microsoft Azure',
+  'Spark',
+  'Dbeaver',
+  'ClickHouse',
   'Power BI',
   'Python & Pyspark',
   'MySQL',
