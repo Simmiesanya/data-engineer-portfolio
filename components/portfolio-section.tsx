@@ -2,9 +2,15 @@ import { ExternalLink, Code } from 'lucide-react'
 
 const projects = [
   {
-    title: 'School Attendance Data Mart – Incremental ETL Pipeline',
+    title: 'Fully Automated Nigerian Naira-FX Rates Data Pipeline & Live Dashboard',
+    description: 'Built a Fully Automated Nigerian Naira FX Rates Data Pipeline & Live Dashboard with Dagster, PostgreSQL, Supabase and Streamlit',
+    reportUrl: 'https://medium.com/@simmiesanya76/fully-automated-nigerian-naira-fx-rates-data-pipeline-live-dashboard-5495eb07004a',
+    codeUrl: 'https://github.com/Simmiesanya/forex-rates-portfolio/blob/main/dagster_project/dashboard.py'
+  },
+  {
+    title: 'School Attendance Data Mart: Incremental ETL Pipeline',
     description: 'Built an automated, incremental ETL pipeline using Apache Airflow and SQLite that ingests daily CSV snapshots into a star-schema data mart. Raw data is fully refreshed, deduplicated in staging via INSERT OR IGNORE, and loaded into dimension and fact tables with daily delta logic based on snapshot dates. The system intelligently appends only the next day\'s records after the last fact entry, ensuring efficiency and auditability. Overcame SQLite upsert limitations and Windows-Airflow incompatibility using WSL2 for robust orchestration.',
-    reportUrl: 'https://github.com/Simmiesanya/newglobe-pupil-datamart.git',
+    reportUrl: 'https://medium.com/@simmiesanya76/building-a-scalable-school-attendance-data-mart-from-csvs-to-insights-with-airflow-and-dbt-91ba00cb7606',
     codeUrl: 'https://github.com/Simmiesanya/newglobe-pupil-datamart.git'
   },
   {
