@@ -2,10 +2,10 @@ import { ExternalLink, Code } from 'lucide-react'
 
 const projects = [
   {
-    title: 'Fully Automated Nigerian Naira-FX Rates Data Pipeline & Live Dashboard',
-    description: 'Built a Fully Automated Nigerian Naira FX Rates Data Pipeline & Live Dashboard with Dagster, PostgreSQL, Supabase and Streamlit',
-    reportUrl: 'https://medium.com/@simmiesanya76/fully-automated-nigerian-naira-fx-rates-data-pipeline-live-dashboard-5495eb07004a',
-    codeUrl: 'https://github.com/Simmiesanya/forex-rates-portfolio/blob/main/dagster_project/dashboard.py'
+    title: 'Free FX Rates Monitoring App',
+    description: 'Built a free, live FX Rates app using vercel, google cloud, PostgreSQL, Supabase'
+    reportUrl: 'https://www.nairaratestracker.online',
+    codeUrl: 'https://www.nairaratestracker.online'
   },
   {
     title: 'School Attendance Data Mart: Incremental ETL Pipeline',
