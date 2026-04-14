@@ -3,7 +3,7 @@ import { ExternalLink, Code } from 'lucide-react'
 const projects = [
   {
     title: 'Free FX Rates Monitoring App',
-    description: 'Built a free, live FX Rates app using vercel, google cloud, PostgreSQL, Supabase'
+    description: 'Built a free, live FX Rates app using vercel, google cloud, PostgreSQL, Supabase',
     reportUrl: 'https://www.nairaratestracker.online',
     codeUrl: 'https://www.nairaratestracker.online'
   },
