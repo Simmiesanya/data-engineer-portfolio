@@ -2,6 +2,12 @@ import { ExternalLink, Code } from 'lucide-react'
 
 const projects = [
   {
+    title: 'VERITAS - Election Verification System',
+    description: 'Built an election verification system that validates election forms and displays results in real time',
+    reportUrl: 'https://dashboard-api-v3-330120131296.europe-west1.run.app/?election=1087',
+    codeUrl: 'https://dashboard-api-v3-330120131296.europe-west1.run.app/?election=1087'
+  },
+  {
     title: 'Free FX Rates Monitoring App',
     description: 'Built a free, live FX Rates app using vercel, google cloud, PostgreSQL, Supabase',
     reportUrl: 'https://www.nairaratestracker.online',
