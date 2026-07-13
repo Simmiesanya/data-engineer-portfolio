@@ -4,7 +4,7 @@ const projects = [
   {
     title: 'VERITAS - Election Verification System',
     description: 'Built an election verification system that validates election forms and displays results in real time',
-    reportUrl: 'https://dashboard-api-v3-330120131296.europe-west1.run.app/?election=1087',
+    reportUrl: 'https://medium.com/@simmiesanya76/veritas-election-verifictaion-system-17bc3507425c?sharedUserId=simmiesanya76',
     codeUrl: 'https://dashboard-api-v3-330120131296.europe-west1.run.app/?election=1087'
   },
   {
