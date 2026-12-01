@@ -1,0 +1,75 @@
+{
+  "slug": "dataflow-dataproc",
+  "title": "Google Cloud Dataflow vs Dataproc: choosing a processing engine",
+  "category": "Cloud engineering",
+  "description": "Dataflow is a managed service for Apache Beam pipelines, while Dataproc provides managed Spark and Hadoop environments. Choose based on workload model, ecosystem dependencies, operational responsibility and measured cost rather than assuming one is universally faster.",
+  "answer": "Dataflow is a managed service for Apache Beam pipelines, while Dataproc provides managed Spark and Hadoop environments. Choose based on workload model, ecosystem dependencies, operational responsibility and measured cost rather than assuming one is universally faster.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Start with the execution model",
+      "paragraphs": [
+        "Apache Beam expresses transformations using a unified model for bounded and unbounded collections. Dataflow executes Beam pipelines with managed worker orchestration and supports streaming constructs such as windows and triggers. Spark uses distributed DataFrame and SQL processing and can also support streaming through Structured Streaming. Dataproc is a practical fit when existing Spark or Hadoop workloads already depend on that ecosystem. Both choices need careful data layout and transformation design."
+      ]
+    },
+    {
+      "heading": "Consider operations and compatibility",
+      "paragraphs": [
+        "For a team operating existing PySpark jobs, migrating to Beam may require substantial redesign and new testing. Dataproc can run Spark workloads using managed clusters or applicable serverless offerings. Dataflow can reduce cluster administration for Beam workloads, but engineers still own pipeline logic, worker sizing considerations, source and sink behavior, and recovery requirements. Check connector support, networking, region and identity needs before committing."
+      ]
+    },
+    {
+      "heading": "Measure representative costs",
+      "paragraphs": [
+        "Build a small benchmark using realistic data distribution, partition sizes, transformation complexity and input rate. Compare end-to-end latency, runtime, throughput, failure recovery and billed resource usage. A workload with heavy shuffles can behave differently from a straightforward ingestion job. Consider the cost of idle clusters, resource startup, streaming operation and data transfer. Avoid comparing only a single ideal run or relying on generic claims of superiority."
+      ]
+    },
+    {
+      "heading": "Make the architecture choice explicit",
+      "paragraphs": [
+        "Document why the selected engine meets the workload’s requirements and what would trigger a reconsideration. Use orchestration tools to coordinate bounded jobs and monitor outputs independently. Test sink idempotency and schema compatibility regardless of the engine. For a simple FX ingestion application, a Python service may be entirely sufficient; introducing a distributed processing engine is appropriate only when scale or processing needs justify it."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Is Dataflow only for streaming?",
+      "answer": "No. Apache Beam and Dataflow support both bounded batch and unbounded streaming workloads."
+    },
+    {
+      "question": "Is Dataproc only for batch processing?",
+      "answer": "No. Spark supports streaming workloads; available deployment modes and operational details vary."
+    },
+    {
+      "question": "Which is cheaper?",
+      "answer": "It depends on workload, resource usage, configuration and service pricing; benchmark and compare actual billing."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google Cloud Dataflow",
+      "url": "https://cloud.google.com/dataflow/docs/overview"
+    },
+    {
+      "title": "Google Cloud Dataproc",
+      "url": "https://cloud.google.com/dataproc/docs/concepts/overview"
+    },
+    {
+      "title": "Apache Beam",
+      "url": "https://beam.apache.org/documentation/"
+    }
+  ],
+  "related": [
+    "bigquery-query-optimization",
+    "identity-first-cicd",
+    "terraform-data-engineering"
+  ],
+  "links": [
+    {
+      "label": "Naira Rates Tracker",
+      "href": "/projects/fx-rates"
+    }
+  ],
+  "example": null
+}

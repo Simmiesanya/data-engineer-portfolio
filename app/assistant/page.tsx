@@ -1,0 +1,2 @@
+import {siteUrl} from '@/lib/site';
+import {PageHead} from '@/components/ui';import {ModelAssistant} from '@/components/model-assistant';import {Assistant} from '@/components/assistant';export const metadata={...(siteUrl?{alternates:{canonical:'/assistant'}}:{}),title:'Ask portfolio'};export default function Page(){return <div className="container page"><PageHead title="Ask about my work" description="Find out more about my professional experience, projects, skills and qualifications."/><Assistant/><ModelAssistant/></div>}

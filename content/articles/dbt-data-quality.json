@@ -1,0 +1,84 @@
+{
+  "slug": "dbt-data-quality",
+  "title": "A practical dbt data quality strategy for BigQuery",
+  "category": "Data quality",
+  "description": "A useful dbt testing strategy combines key and relationship checks, business-rule assertions, source freshness and reconciliation. Tests should reflect the grain and consumer expectations of each model, with explicit severity and ownership.",
+  "answer": "A useful dbt testing strategy combines key and relationship checks, business-rule assertions, source freshness and reconciliation. Tests should reflect the grain and consumer expectations of each model, with explicit severity and ownership.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Test the contract of each layer",
+      "paragraphs": [
+        "Staging models should validate whether identifiers and expected types survived ingestion. Intermediate models should protect joins, transformations and business definitions. Business marts should assert the final grain and the measures that reporting consumers rely on. Tests belong close to the contract they protect.",
+        "The built-in dbt generic tests cover common assertions such as uniqueness, non-null values, accepted values and relationships. These are useful foundations, but a non-null revenue column is not proof that its value is correct."
+      ]
+    },
+    {
+      "heading": "Add business rules and reconciliation",
+      "paragraphs": [
+        "A custom SQL data test can return rows that violate a condition: negative quantities where they are not allowed, an impossible date sequence or a mismatch between source and target totals. Returning failing records is useful for diagnosis, but consider privacy and storage limits before persisting them.",
+        "Reconcile at an appropriate grain. For example, comparing only a daily grand total can conceal duplicate rows that happen to offset omissions. Compare counts, distinct keys and selected aggregates across meaningful dimensions. Document rounding, currency conversion and late adjustments."
+      ]
+    },
+    {
+      "heading": "Freshness is different from correctness",
+      "paragraphs": [
+        "A model can be valid but stale. Track the expected availability of source datasets and schedule freshness checks independently where needed. A late source may warrant a warning, a delayed publication or a blocked release depending on the downstream commitment.",
+        "Define a severity strategy. A missing primary identifier may block a model while a minor distribution shift can alert an owner for investigation. Avoid making every anomaly a hard failure: this can create alert fatigue and obscure genuinely critical defects."
+      ]
+    },
+    {
+      "heading": "Treat tests as part of delivery",
+      "paragraphs": [
+        "Keep tests in version control alongside model changes. Run targeted tests on proposed modifications and broader validation before production promotion. For expensive warehouse scans, choose partitions or sampling only when the reduced coverage is explicit and acceptable.",
+        "The portfolio’s VERITAS project separates raw, validation and approved records. That principle is relevant to warehouse quality gates even though the project itself is not represented as a dbt implementation."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "What is a dbt data test?",
+      "answer": "A query-based assertion that identifies records violating a data expectation. Generic tests are reusable; singular tests can express model-specific rules."
+    },
+    {
+      "question": "What is the difference between uniqueness and freshness?",
+      "answer": "Uniqueness checks duplicate keys. Freshness checks how recently a source has been updated relative to its expected schedule."
+    },
+    {
+      "question": "How many tests should a dbt model have?",
+      "answer": "There is no universal count. Cover the model’s key, required values, important relationships and business rules according to risk."
+    }
+  ],
+  "sources": [
+    {
+      "title": "dbt data tests",
+      "url": "https://docs.getdbt.com/docs/build/data-tests"
+    },
+    {
+      "title": "dbt freshness configuration",
+      "url": "https://docs.getdbt.com/reference/resource-configs/freshness"
+    }
+  ],
+  "related": [
+    "incremental-loading",
+    "pipeline-reliability",
+    "star-schema-power-bi",
+    "data-contracts"
+  ],
+  "links": [
+    {
+      "label": "VERITAS validation case study",
+      "href": "/projects/veritas"
+    },
+    {
+      "label": "Try data validation rules",
+      "href": "/lab"
+    }
+  ],
+  "example": {
+    "language": "YAML (dbt model example)",
+    "code": "models:\n  - name: dim_pupil\n    columns:\n      - name: pupil_id\n        data_tests:\n          - unique\n          - not_null",
+    "caption": "Illustrative tests for a dimension with one row per pupil; change the key for a different grain."
+  }
+}

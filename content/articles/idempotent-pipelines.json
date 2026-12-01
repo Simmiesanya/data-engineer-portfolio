@@ -1,0 +1,76 @@
+{
+  "slug": "idempotent-pipelines",
+  "title": "How to make data pipelines idempotent",
+  "category": "Data pipelines",
+  "description": "An idempotent pipeline can process the same logical batch repeatedly without changing the final business result beyond the first successful run. Achieve that by defining stable keys, deterministic transformations and replay-safe writes.",
+  "answer": "An idempotent pipeline can process the same logical batch repeatedly without changing the final business result beyond the first successful run. Achieve that by defining stable keys, deterministic transformations and replay-safe writes.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Define the identity of a record",
+      "paragraphs": [
+        "Start by declaring the target grain: one attendance record per pupil, school and date, for example. A batch identifier alone does not identify a business record. Build a unique constraint or merge key from the grain and decide what should happen when a corrected version of the same record arrives. Use source versions or trustworthy update times to resolve conflicts, with a deterministic tie-breaker. Never rely on file order."
+      ]
+    },
+    {
+      "heading": "Make the write and checkpoint replay-safe",
+      "paragraphs": [
+        "Write to a staging table before replacing a partition or merging into the target. In a relational system, commit the target changes and progress marker in one transaction where feasible. In a warehouse where that boundary is unavailable, use a durable batch manifest and make repeated target writes harmless. If a crash happens after the data is committed but before the checkpoint advances, a retry must not create duplicates. Avoid incremental additive aggregates unless the system records which input events have already contributed."
+      ]
+    },
+    {
+      "heading": "Test recovery as part of the design",
+      "paragraphs": [
+        "Run the same batch twice and compare target counts, keys and aggregates. Simulate a crash after staging, after target publication and before checkpoint persistence. Insert an older event followed by a correction and verify the intended version wins. Test deletes separately; idempotent insertion does not by itself remove obsolete rows. The School Attendance Data Mart provides a concrete context for thinking about staging deduplication and incremental loading; the lab is useful for exploring how acceptance rules affect output."
+      ]
+    },
+    {
+      "heading": "Observe the business outcome",
+      "paragraphs": [
+        "Track the source batch ID, target table, accepted and rejected counts, watermark and run status. A successful orchestrator task is only one signal: a duplicate-free target and matching source totals matter more. When a mismatch occurs, quarantine the batch and investigate the affected keys before moving the checkpoint. A replay policy is a reliability feature, not a cleanup task to perform after a failure."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Does retrying a task make it idempotent?",
+      "answer": "No. Retries are safe only when repeated effects converge to the same intended state."
+    },
+    {
+      "question": "Can append-only events be replayed safely?",
+      "answer": "Yes, if event identifiers are deduplicated or replay is isolated and replaces the intended result."
+    },
+    {
+      "question": "What should I compare after a replay?",
+      "answer": "Compare key uniqueness, business totals, versions and checkpoint position, not just row counts."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Airflow best practices",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
+    },
+    {
+      "title": "PostgreSQL INSERT",
+      "url": "https://www.postgresql.org/docs/current/sql-insert.html"
+    }
+  ],
+  "related": [
+    "airflow-ci-testing",
+    "api-ingestion-reliability",
+    "batch-vs-streaming",
+    "incremental-loading"
+  ],
+  "links": [
+    {
+      "label": "School Attendance Data Mart",
+      "href": "/projects/school-attendance"
+    }
+  ],
+  "example": {
+    "language": "SQL",
+    "code": "INSERT INTO attendance(pupil_id, school_id, day, status)\nVALUES (101, 12, DATE '2026-01-05', 'present')\nON CONFLICT (pupil_id, school_id, day)\nDO UPDATE SET status = EXCLUDED.status;",
+    "caption": "PostgreSQL example; use a version predicate if out-of-order corrections are possible."
+  }
+}

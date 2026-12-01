@@ -1,0 +1,83 @@
+{
+  "slug": "bigquery-query-optimization",
+  "title": "How to reduce BigQuery bytes scanned with partitioning and query design",
+  "category": "Cloud engineering",
+  "description": "Reduce unnecessary BigQuery reads by filtering partitioned tables on their partition column, selecting only required columns and measuring query changes with dry runs and execution details. Optimize for the actual workload rather than assuming every rewrite lowers cost.",
+  "answer": "Reduce unnecessary BigQuery reads by filtering partitioned tables on their partition column, selecting only required columns and measuring query changes with dry runs and execution details. Optimize for the actual workload rather than assuming every rewrite lowers cost.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Measure before changing the query",
+      "paragraphs": [
+        "Identify frequently executed or expensive queries. Record bytes processed, elapsed time, and when relevant slot consumption for comparable runs. Cached results and differing input sizes can distort comparisons; use a consistent dataset and account for cache behavior.",
+        "For on-demand pricing, bytes billed are directly relevant to query charges. With capacity pricing, slot usage and contention may matter more. A faster query is not automatically cheaper, and a lower bytes estimate is not proof of lower elapsed time."
+      ]
+    },
+    {
+      "heading": "Use partitions that match the access pattern",
+      "paragraphs": [
+        "Partition pruning lets BigQuery skip data segments outside the requested range. Choose the partition key according to how consumers filter and how the table is maintained. A date-partitioned fact table is often a useful fit for daily reporting, but the right key depends on the workload.",
+        "Use an explicit filter on the partition column and avoid selecting columns you never need. Adding LIMIT to a SELECT * query on a non-clustered table does not generally reduce bytes read. Consider requiring a partition filter when consumers should never scan the entire dataset."
+      ]
+    },
+    {
+      "heading": "Investigate joins and repeated computation",
+      "paragraphs": [
+        "Check join cardinality and data grain before trying to improve runtime. An unintended many-to-many join can expand intermediate results and distort measures. Preaggregate only when the required output and grain allow it; a smaller intermediate table can reduce downstream computation.",
+        "For repeated expensive transformations, evaluate a persisted intermediate model or materialized view where applicable. Balance the savings against refresh work, storage, freshness requirements and maintenance. Clustering can help queries filter on commonly used columns, but validate it on representative workloads."
+      ]
+    },
+    {
+      "heading": "Validate the optimization",
+      "paragraphs": [
+        "Dry-run the original and revised queries for estimates, then compare actual job details using comparable conditions. Reconcile output counts and aggregates before accepting an optimization. Record both the improvement and its scope rather than extrapolating one query result to all workloads."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Does partitioning always reduce BigQuery cost?",
+      "answer": "No. It helps when queries can prune partitions. A query that reads every partition may see little benefit."
+    },
+    {
+      "question": "What is the difference between partitioning and clustering?",
+      "answer": "Partitioning divides a table into segments; clustering organises data blocks within a table or partition by selected columns."
+    },
+    {
+      "question": "Does LIMIT reduce bytes scanned?",
+      "answer": "Not generally for SELECT * on non-clustered tables. Project fewer columns and use appropriate pruning filters instead."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BigQuery query computation best practices",
+      "url": "https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute"
+    },
+    {
+      "title": "Query partitioned tables",
+      "url": "https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables"
+    }
+  ],
+  "related": [
+    "dbt-data-quality",
+    "star-schema-power-bi",
+    "identity-first-cicd",
+    "dataflow-dataproc"
+  ],
+  "links": [
+    {
+      "label": "Cloud data engineering experience",
+      "href": "/#experience"
+    },
+    {
+      "label": "Data engineering CV",
+      "href": "/resume"
+    }
+  ],
+  "example": {
+    "language": "SQL (BigQuery example)",
+    "code": "SELECT school_id, COUNT(*) AS attendance_rows\nFROM `example.analytics.fact_attendance`\nWHERE attendance_date >= DATE '2026-10-01'\n  AND attendance_date < DATE '2026-11-01'\nGROUP BY school_id;",
+    "caption": "Illustrative query assuming attendance_date is the DATE partition column."
+  }
+}

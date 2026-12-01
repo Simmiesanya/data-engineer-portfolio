@@ -1,0 +1,74 @@
+{
+  "slug": "power-bi-measures",
+  "title": "Designing reliable Power BI measures with DAX",
+  "category": "Analytics and BI",
+  "description": "Reliable DAX measures express business definitions at the correct fact grain and evaluate dynamically under filter context. Use a well-designed semantic model, explicit measures and reconciliation tests rather than relying on visual totals alone.",
+  "answer": "Reliable DAX measures express business definitions at the correct fact grain and evaluate dynamically under filter context. Use a well-designed semantic model, explicit measures and reconciliation tests rather than relying on visual totals alone.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Start with the business definition",
+      "paragraphs": [
+        "Before writing a measure, define what the numerator and denominator represent, which records qualify, how missing values should be handled and what time period is being compared. Gross income, net income and cash received are different concepts even when sourced from the same transaction table. Use descriptive measure names and units. A shared definition avoids a dashboard where two visuals present different meanings of the same label."
+      ]
+    },
+    {
+      "heading": "Understand row and filter context",
+      "paragraphs": [
+        "Measures evaluate in the filter context provided by visuals, relationships, slicers and DAX expressions. A calculated column generally computes a value for each row and is stored in an imported model, while a measure is evaluated for the query context. Use CALCULATE deliberately to modify filters; do not remove all filters casually. Model a date dimension and appropriate relationships before adding time intelligence. A star schema helps make filter propagation easier to reason about."
+      ]
+    },
+    {
+      "heading": "Treat ratios and totals carefully",
+      "paragraphs": [
+        "A percentage across several categories is not necessarily the sum or average of category percentages. Compute the aggregate numerator and denominator in the current context, and use DIVIDE for a zero-denominator policy. Distinct counts are also non-additive when entities appear across multiple groups. Validate subtotals and grand totals against the intended business definition rather than forcing them to match a sum of visible rows."
+      ]
+    },
+    {
+      "heading": "Reconcile with independent calculations",
+      "paragraphs": [
+        "Create small known test cases in SQL or a source workbook, then compare Power BI measure values at several grains and slicer selections. Test empty periods, zero denominators, duplicate relationships and date boundary cases. Monitor report performance with the available analysis tools and simplify the model before making complex expressions. For an interactive life expectancy dashboard, define whether values are country averages, population-weighted estimates or supplied aggregates before combining regions."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Why is my grand total different from the sum of rows?",
+      "answer": "A measure is reevaluated in the total filter context; ratios and distinct counts are not necessarily additive."
+    },
+    {
+      "question": "Should a ratio be a measure or column?",
+      "answer": "Usually a measure when it should respond to filters and aggregate numerators and denominators."
+    },
+    {
+      "question": "What is DIVIDE useful for?",
+      "answer": "It handles zero or blank denominators with an optional alternate result."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Microsoft DAX overview",
+      "url": "https://learn.microsoft.com/en-us/dax/dax-overview"
+    },
+    {
+      "title": "Microsoft DIVIDE",
+      "url": "https://learn.microsoft.com/en-us/dax/divide-function-dax"
+    }
+  ],
+  "related": [
+    "slowly-changing-dimensions",
+    "sql-window-functions"
+  ],
+  "links": [
+    {
+      "label": "World Life Expectancy Dashboard",
+      "href": "/projects/life-expectancy"
+    }
+  ],
+  "example": {
+    "language": "DAX",
+    "code": "Attendance Rate =\nDIVIDE(\n    SUM(Attendance[PresentCount]),\n    SUM(Attendance[ExpectedCount])\n)",
+    "caption": "A ratio of sums, assuming both counts use the same defined grain."
+  }
+}

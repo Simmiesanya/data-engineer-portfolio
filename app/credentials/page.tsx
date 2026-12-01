@@ -1,0 +1,2 @@
+import {siteUrl} from '@/lib/site';
+import {PageHead} from '@/components/ui';import {CredentialsCatalog} from '@/components/catalogs';export const metadata={...(siteUrl?{alternates:{canonical:'/credentials'}}:{}),title:'Credentials'};export default function Page(){return <div className="container page"><PageHead title="Credentials" description="Professional certifications, learning programmes and continuing education."/><CredentialsCatalog/></div>}

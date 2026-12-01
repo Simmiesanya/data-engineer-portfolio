@@ -1,0 +1,72 @@
+{
+  "slug": "pipeline-observability",
+  "title": "Data pipeline monitoring and observability: what to measure",
+  "category": "Data quality",
+  "description": "Data observability makes the state and behavior of data systems understandable through signals such as freshness, volume, schema, quality and lineage. Monitor data outcomes alongside task health so failures are detected before consumers discover incorrect results.",
+  "answer": "Data observability makes the state and behavior of data systems understandable through signals such as freshness, volume, schema, quality and lineage. Monitor data outcomes alongside task health so failures are detected before consumers discover incorrect results.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Define service expectations",
+      "paragraphs": [
+        "Start from what consumers need: when a dataset should be available, what population it should cover and which checks are essential to trust it. A pipeline that completes successfully but delivers yesterday’s data may violate its freshness expectation. Define timezones, cutoff behavior and ownership. Establish an expected publication cadence and a meaningful freshness threshold rather than alerting on every temporary delay."
+      ]
+    },
+    {
+      "heading": "Track operational and data signals",
+      "paragraphs": [
+        "Monitor task duration, retries, failure counts, queue delay and resource saturation. Pair these with input and output volume, duplicate rates, rejected records, schema violations, missing partitions and reconciliation results. Capture a run ID and the source interval so logs and quality results can be correlated. Avoid emitting sensitive source payloads into general operational logs. Distinguish a normal low-volume day from unexpected data loss by considering calendar and source context."
+      ]
+    },
+    {
+      "heading": "Design alerts for action",
+      "paragraphs": [
+        "Each alert should identify the affected dataset, observed symptom, expected threshold, recent changes and the person or team responsible. Avoid one notification per failed record; aggregate errors and use severity based on consumer impact. Provide a runbook explaining how to inspect dependencies, replay safely and verify recovery. Record whether a consumer-facing output was blocked, stale or available in degraded form."
+      ]
+    },
+    {
+      "heading": "Use incidents to improve the system",
+      "paragraphs": [
+        "After a failure, determine whether detection, diagnosis or recovery took longest and improve the relevant signal or process. Validate replay and correction behavior with synthetic failures. Compare monitoring coverage against data contracts and critical reporting dependencies. The exchange-rate monitoring project provides a useful context: a responsive web application does not prove that its underlying exchange-rate feed is current. Surface the source timestamp and monitor ingestion freshness independently of HTTP availability."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Is orchestration monitoring enough?",
+      "answer": "No. Successful tasks may still produce stale, incomplete or incorrect data."
+    },
+    {
+      "question": "What is data freshness?",
+      "answer": "A measure of how current the available data is relative to an agreed expected time or update cadence."
+    },
+    {
+      "question": "What should a runbook contain?",
+      "answer": "Symptoms, impact, diagnostic steps, safe recovery, verification and ownership."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google Cloud Monitoring",
+      "url": "https://cloud.google.com/monitoring/docs"
+    },
+    {
+      "title": "dbt source freshness",
+      "url": "https://docs.getdbt.com/docs/build/sources"
+    }
+  ],
+  "related": [
+    "data-contracts",
+    "data-reconciliation",
+    "dbt-data-quality",
+    "schema-drift"
+  ],
+  "links": [
+    {
+      "label": "Naira Rates Tracker",
+      "href": "/projects/fx-rates"
+    }
+  ],
+  "example": null
+}

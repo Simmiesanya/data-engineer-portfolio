@@ -1,32 +1,3 @@
-import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import './globals.css'
-
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
-
-export const metadata: Metadata = {
-  title: 'Sanya Similoluwa | Data Engineer, Data Analyst & BI Analyst',
-  description: 'Portfolio of Sanya Similoluwa - Data Engineer, Data Analyst, and Business Intelligence Analyst specializing in GCP, Azure, Python, ETL pipelines, and data visualization.',
-  generator: 'v0.app',
-  icons: {
-    icon: '/favicon.png',
-    apple: '/favicon.png',
-  },
-}
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  return (
-    <html lang="en">
-      <body className={`font-sans antialiased`}>
-        {children}
-        <Analytics />
-      </body>
-    </html>
-  )
-}
+import type {Metadata} from 'next';import {Header} from '@/components/shell';import {Footer} from '@/components/footer';import {siteUrl} from '@/lib/site';import './globals.css';
+export const metadata:Metadata={title:{default:'Similoluwa Sanya | Data Engineer & Cloud Engineer',template:'%s | Similoluwa Sanya'},description:'Data engineer building reliable cloud data pipelines, warehouse models and analytics products. Explore projects, credentials and technical articles.',...(siteUrl?{metadataBase:new URL(siteUrl)}:{}),openGraph:{type:'website',title:'Similoluwa Sanya | Data Engineer',description:'Reliable data systems, cloud engineering and analytics.',images:[{url:'/og.png',width:1200,height:630}]},twitter:{card:'summary_large_image',images:['/og.png']},icons:{icon:'/icon.svg'}};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en" data-theme="dark" suppressHydrationWarning><body><Header/><main id="main" tabIndex={-1}>{children}</main><Footer/></body></html>}
