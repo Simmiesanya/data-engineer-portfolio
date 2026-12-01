@@ -1,0 +1,2 @@
+import {siteUrl} from '@/lib/site';
+import {PageHead} from '@/components/ui';import {Terminal} from '@/components/terminal';export const metadata={robots:{index:false,follow:true},...(siteUrl?{alternates:{canonical:'/terminal'}}:{}),title:'Terminal'};export default function Page(){return <div className="container page"><PageHead title="Portfolio terminal" description="Explore my projects, skills and professional experience using terminal commands."/><Terminal/></div>}

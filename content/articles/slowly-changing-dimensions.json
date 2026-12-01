@@ -1,0 +1,70 @@
+{
+  "slug": "slowly-changing-dimensions",
+  "title": "Slowly changing dimensions: when to use Type 1 and Type 2",
+  "category": "Analytics and BI",
+  "description": "Type 1 slowly changing dimensions overwrite attributes with their latest values. Type 2 dimensions preserve attribute history by creating a new version with effective dates. Choose the pattern according to the historical question the reporting model must answer.",
+  "answer": "Type 1 slowly changing dimensions overwrite attributes with their latest values. Type 2 dimensions preserve attribute history by creating a new version with effective dates. Choose the pattern according to the historical question the reporting model must answer.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Define history at the dimension grain",
+      "paragraphs": [
+        "A school’s name correction may not need historical tracking, while a pupil’s school assignment might be essential for reports that ask where attendance occurred at the time. Decide which attributes require history and which are simple corrections. Use a stable natural key to identify the business entity and a surrogate key when multiple dimension versions must coexist. A fact table should have an explicitly declared grain before dimension strategy is chosen."
+      ]
+    },
+    {
+      "heading": "Implement Type 1 for current attributes",
+      "paragraphs": [
+        "Update the existing dimension row for attributes where the latest known value should apply to all reporting periods. This keeps joins simple but means past reports can change when attributes are updated. Audit changes separately if business governance requires a record of corrections. Avoid Type 1 for attributes where historical membership or categorization is a reporting requirement; otherwise the warehouse can lose the ability to reproduce past views."
+      ]
+    },
+    {
+      "heading": "Implement Type 2 for meaningful history",
+      "paragraphs": [
+        "Expire the previous dimension version and insert a new version when a tracked attribute changes. Use consistent effective-from and effective-to boundaries, ideally half-open intervals, to prevent two versions matching one fact timestamp. Handle late-arriving changes that split an existing interval rather than blindly appending a new current row. Facts can store the appropriate surrogate key or resolve a version by event time under a carefully tested design."
+      ]
+    },
+    {
+      "heading": "Validate the dimension and joins",
+      "paragraphs": [
+        "Check uniqueness of surrogate keys, non-overlapping effective intervals and exactly one current record per active entity where required. Ensure an unmatched dimension has a defined treatment, such as an unknown member. Verify joins do not multiply fact rows. In an attendance mart, historical school assignment is a useful example of why choosing between current-state and historical reporting affects the model’s correctness."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Can one dimension mix Type 1 and Type 2 attributes?",
+      "answer": "Yes. Decide and document the history policy per attribute."
+    },
+    {
+      "question": "Is a natural key enough for Type 2?",
+      "answer": "A natural key identifies the entity; a version or surrogate key distinguishes its historical rows."
+    },
+    {
+      "question": "How do late-arriving facts join?",
+      "answer": "Use the dimension version valid at the fact event time or resolve the correct stored surrogate key."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Microsoft star schema guidance",
+      "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
+    },
+    {
+      "title": "dbt snapshots",
+      "url": "https://docs.getdbt.com/docs/build/snapshots"
+    }
+  ],
+  "related": [
+    "power-bi-measures",
+    "sql-window-functions"
+  ],
+  "links": [
+    {
+      "label": "School Attendance Data Mart",
+      "href": "/projects/school-attendance"
+    }
+  ],
+  "example": null
+}

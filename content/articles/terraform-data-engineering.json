@@ -1,0 +1,75 @@
+{
+  "slug": "terraform-data-engineering",
+  "title": "Terraform for data engineers: managing cloud infrastructure safely",
+  "category": "Cloud engineering",
+  "description": "Terraform describes infrastructure as versioned configuration and uses a plan to reconcile desired resources with their recorded state. Data engineers can use it to manage cloud storage, warehouse datasets, identities and orchestration infrastructure reproducibly.",
+  "answer": "Terraform describes infrastructure as versioned configuration and uses a plan to reconcile desired resources with their recorded state. Data engineers can use it to manage cloud storage, warehouse datasets, identities and orchestration infrastructure reproducibly.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Choose the infrastructure boundary",
+      "paragraphs": [
+        "Use infrastructure as code for long-lived resources and permissions: datasets, buckets, networking, service accounts and orchestration environments. Keep transient pipeline runs and business data outside Terraform state. Model environments with separate state and access controls instead of using one unrestricted deployment identity. Decide resource naming and deletion policies before creating a shared data platform; production data stores may need explicit protection."
+      ]
+    },
+    {
+      "heading": "Protect state and credentials",
+      "paragraphs": [
+        "State can contain sensitive configuration and identifiers. Use an access-controlled remote backend with appropriate locking, encryption and recovery features, and restrict access to the deployment identity. Do not commit state or secret variables to Git. Use short-lived federated credentials where supported and separate the permissions needed to plan from those needed to deploy. Review provider and module version constraints so changes are predictable."
+      ]
+    },
+    {
+      "heading": "Plan, review and apply",
+      "paragraphs": [
+        "Run formatting and validation checks in CI, then produce a plan for the intended environment. Review replacements, deletions and IAM changes carefully. Applying a saved plan can provide consistency with the reviewed change, but plan files themselves can be sensitive and should be protected. Avoid manual console changes; when emergency changes occur, reconcile configuration and state after the incident. Existing resources may require import rather than recreation."
+      ]
+    },
+    {
+      "heading": "Manage lifecycle with data in mind",
+      "paragraphs": [
+        "A successful infrastructure deployment does not guarantee data correctness. Verify service connectivity, IAM access, dataset location and pipeline behavior after changes. Rollback may require a new plan or a data restoration, not just reverting Git. Define backup and recovery procedures for state and data independently. For a cloud ingestion application, provision the required resources and identities as separate infrastructure concerns from the Python transformation code."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Should I store database data in Terraform state?",
+      "answer": "No. Terraform tracks infrastructure; manage business data with pipeline and backup tooling."
+    },
+    {
+      "question": "Does plan require no cloud permissions?",
+      "answer": "It often needs provider and state read access; exact permissions depend on the configuration."
+    },
+    {
+      "question": "Can I undo every apply by reverting Git?",
+      "answer": "No. Destructive changes and data loss may not be reversible through configuration alone."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Terraform state",
+      "url": "https://developer.hashicorp.com/terraform/language/state"
+    },
+    {
+      "title": "Terraform plan",
+      "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+    }
+  ],
+  "related": [
+    "bigquery-query-optimization",
+    "dataflow-dataproc",
+    "identity-first-cicd"
+  ],
+  "links": [
+    {
+      "label": "Naira Rates Tracker",
+      "href": "/projects/fx-rates"
+    }
+  ],
+  "example": {
+    "language": "HCL",
+    "code": "terraform {\n  required_version = \">= 1.5\"\n}\n# Define provider and backend for each environment.\n# Review plans before applying to production.",
+    "caption": "Configuration skeleton, not a complete deployment."
+  }
+}

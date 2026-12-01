@@ -1,0 +1,2 @@
+import {siteUrl} from '@/lib/site';
+import {PageHead} from '@/components/ui';import {Lab} from '@/components/lab';export const metadata={...(siteUrl?{alternates:{canonical:'/lab'}}:{}),title:'Engineering lab'};export default function Page(){return <div className="container page"><PageHead title="Data engineering lab" description="Experiment with data quality and incremental loading using a fictional school attendance dataset."/><Lab/></div>}

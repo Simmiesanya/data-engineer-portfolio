@@ -1,0 +1,80 @@
+{
+  "slug": "api-ingestion-reliability",
+  "title": "How to build a resilient Python API ingestion pipeline",
+  "category": "Data pipelines",
+  "description": "A resilient API ingestion pipeline uses explicit timeouts, bounded retries, response validation, durable checkpoints and idempotent writes. It separates transport success from data correctness and makes failed payloads traceable without exposing secrets.",
+  "answer": "A resilient API ingestion pipeline uses explicit timeouts, bounded retries, response validation, durable checkpoints and idempotent writes. It separates transport success from data correctness and makes failed payloads traceable without exposing secrets.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Treat the API as a changing external dependency",
+      "paragraphs": [
+        "Document authentication, pagination, rate limits and the meaning of timestamps. Set connection and read timeouts. A successful HTTP response does not guarantee the expected JSON schema, complete pagination or fresh business data.",
+        "An ingestion job needs a consistent batch boundary. Capture source timestamps and page tokens, but understand whether the API guarantees a stable snapshot during pagination. If it does not, use a documented change token or overlap and reconcile subsequent pulls."
+      ]
+    },
+    {
+      "heading": "Retry selectively and validate explicitly",
+      "paragraphs": [
+        "Temporary network failures, selected server errors and throttling may merit a bounded retry with jitter. Respect Retry-After where applicable. Authentication failures and schema changes should generally trigger a different response; repeating them endlessly wastes quota and delays recovery.",
+        "Check the response shape, required keys, types and reasonable business constraints before publishing. An exchange rate should have a known currency pair, a valid observation timestamp and a positive numeric value. Use decimal arithmetic where precision requirements call for it. Avoid silently substituting an old value without labelling its freshness."
+      ]
+    },
+    {
+      "heading": "Separate raw evidence from serving tables",
+      "paragraphs": [
+        "When policy permits, preserve enough batch metadata and sanitized raw evidence to diagnose errors. Never log API keys, authentication headers or sensitive personal data. Quarantine invalid records according to the contract and track reasons separately from transient request failures.",
+        "Load validated rows by a stable business key. For rates, the key could include source, base and quote currency, and observation time. Decide whether later corrections update an observation or create a new version. Publish the batch before advancing its durable checkpoint."
+      ]
+    },
+    {
+      "heading": "Monitor the product delivered to users",
+      "paragraphs": [
+        "Track time since the last valid observation, failed requests, rejected payloads and successful writes. Display source and timestamp on consumer-facing pages rather than implying stale records are current. Test rate limits, empty responses, malformed JSON and repeat execution.",
+        "The FX Rates Monitoring Application is a related portfolio project using Python ingestion, standardisation and error handling. The reference design above describes general techniques; the precise retry configuration and production service levels of that project are not established here."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Should I retry every HTTP error?",
+      "answer": "No. Apply bounded retries to transient failures and handle permanent or authentication errors separately."
+    },
+    {
+      "question": "How do I avoid duplicates after a retry?",
+      "answer": "Use a stable key and a destination write strategy that safely updates or deduplicates the same observation."
+    },
+    {
+      "question": "How should I handle invalid API data?",
+      "answer": "Validate before publication, record a non-sensitive reason, and quarantine or stop the batch according to the data contract."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Requests: advanced usage and timeouts",
+      "url": "https://requests.readthedocs.io/en/stable/user/advanced/"
+    },
+    {
+      "title": "urllib3 Retry configuration",
+      "url": "https://urllib3.readthedocs.io/en/stable/reference/urllib3.util.html"
+    }
+  ],
+  "related": [
+    "pipeline-reliability",
+    "incremental-loading",
+    "dbt-data-quality",
+    "airflow-ci-testing"
+  ],
+  "links": [
+    {
+      "label": "FX Rates Monitoring Application",
+      "href": "/projects/fx-rates"
+    },
+    {
+      "label": "Explore the engineering lab",
+      "href": "/lab"
+    }
+  ],
+  "example": null
+}

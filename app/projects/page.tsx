@@ -1,0 +1,2 @@
+import {siteUrl} from '@/lib/site';
+import {PageHead} from '@/components/ui';import {ProjectsCatalog} from '@/components/catalogs';export const metadata={...(siteUrl?{alternates:{canonical:'/projects'}}:{}),title:'Projects',description:'Engineering, analytics and BI projects by Similoluwa Sanya.'};export default function Page(){return <div className="container page"><PageHead title="Projects" description="Twelve projects spanning cloud data products, pipelines, analysis and business intelligence."/><ProjectsCatalog/></div>}

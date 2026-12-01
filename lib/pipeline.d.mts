@@ -1,0 +1,1 @@
+export type Row={id:number|null;name:string;date:string};export const sample:Row[];export function transform(rows:Row[],options?:{dedup?:boolean;validate?:boolean;watermark?:string}):{accepted:Row[];rejected:(Row&{reason:string})[]};

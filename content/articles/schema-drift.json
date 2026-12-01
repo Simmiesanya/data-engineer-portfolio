@@ -1,0 +1,72 @@
+{
+  "slug": "schema-drift",
+  "title": "How to detect and handle schema drift in data pipelines",
+  "category": "Data quality",
+  "description": "Schema drift is a change to the structure or meaning of source data, such as a renamed column or a new field type. Detect it at ingestion, classify the change against a contract and prevent incompatible data from reaching consumers.",
+  "answer": "Schema drift is a change to the structure or meaning of source data, such as a renamed column or a new field type. Detect it at ingestion, classify the change against a contract and prevent incompatible data from reaching consumers.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Capture a contract at the boundary",
+      "paragraphs": [
+        "Document required fields, expected types, nullability, unique keys and allowed values. A contract is more than a list of columns: it should explain the business meaning and units of a field. An exchange-rate value changing from a decimal number to a formatted string may still be parsable but deserves an explicit compatibility decision. Keep source schema versions with ingestion metadata and avoid assuming that JSON objects have identical keys across records."
+      ]
+    },
+    {
+      "heading": "Classify changes rather than failing everything",
+      "paragraphs": [
+        "An optional new field may be compatible if existing consumers ignore it. Dropping a required identifier, changing numeric units, narrowing a type or redefining a business status can break the pipeline even when the payload parses. Quarantine incompatible records and preserve enough diagnostic context to reproduce the failure without logging sensitive payloads. Do not automatically coerce invalid values to zero or silently discard columns; those choices may turn visible errors into hidden reporting defects."
+      ]
+    },
+    {
+      "heading": "Roll out an agreed migration",
+      "paragraphs": [
+        "Coordinate the producer, data platform and downstream owners. Add new nullable fields first where possible, populate them, compare old and new outputs and move consumers only after checks pass. For breaking changes, use a versioned interface or parallel model until migration is complete. A warehouse schema update alone does not prove that every report can interpret the new field correctly."
+      ]
+    },
+    {
+      "heading": "Verify contracts continuously",
+      "paragraphs": [
+        "Add contract tests in CI and runtime validation at the source boundary. Check required columns, types and key semantics using representative records, including missing fields and unexpected values. Track rejection rates by schema version and alert on sustained changes. Reprocess quarantined records after the contract and mapping are corrected. This pattern is especially useful for external API ingestion where payload shape is not controlled by the receiving engineer."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Is adding a column always safe?",
+      "answer": "No. Strict readers, positional imports and sensitive data rules may make an additive change unsafe."
+    },
+    {
+      "question": "Where should schema checks run?",
+      "answer": "At ingestion and again at model publication boundaries, with CI checks for planned changes."
+    },
+    {
+      "question": "Should every schema change stop ingestion?",
+      "answer": "Classify the change; compatible additions can be accepted while incompatible records are held for review."
+    }
+  ],
+  "sources": [
+    {
+      "title": "dbt model contracts",
+      "url": "https://docs.getdbt.com/docs/mesh/govern/model-contracts"
+    },
+    {
+      "title": "JSON Schema reference",
+      "url": "https://json-schema.org/understanding-json-schema/"
+    }
+  ],
+  "related": [
+    "data-contracts",
+    "data-reconciliation",
+    "dbt-data-quality",
+    "pipeline-observability"
+  ],
+  "links": [
+    {
+      "label": "Naira Rates Tracker",
+      "href": "/projects/fx-rates"
+    }
+  ],
+  "example": null
+}

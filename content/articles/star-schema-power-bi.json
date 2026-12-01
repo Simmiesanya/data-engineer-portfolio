@@ -1,0 +1,78 @@
+{
+  "slug": "star-schema-power-bi",
+  "title": "How to design a star schema for Power BI and analytics",
+  "category": "Analytics & BI",
+  "description": "A star schema separates measurable business events into fact tables and descriptive entities into dimensions. Define the fact grain first, use stable relationships, and calculate measures that match business definitions before building reports.",
+  "answer": "A star schema separates measurable business events into fact tables and descriptive entities into dimensions. Define the fact grain first, use stable relationships, and calculate measures that match business definitions before building reports.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Declare what one fact row means",
+      "paragraphs": [
+        "A school attendance fact could represent one pupil at one school on one date. A financial fact could represent a transaction line rather than a whole invoice. Mixing those grains makes aggregation unreliable; record the grain in model documentation before deciding which columns to store.",
+        "Separate descriptive attributes such as school name or reporting category into dimensions when they are shared across events. Keys should uniquely identify dimension rows. A slowly changing dimension can preserve historical descriptions when reporting requires the state at the time of an event."
+      ]
+    },
+    {
+      "heading": "Build relationships that protect totals",
+      "paragraphs": [
+        "A typical Power BI model uses one-to-many relationships from dimensions to facts, with filtering from the dimension side. A date dimension provides consistent calendar attributes and reporting periods. Multiple date roles can require separate role-playing dimensions or measures that activate an appropriate relationship.",
+        "Avoid adding bidirectional relationships simply to make a visual work. Ambiguous filter paths can make results difficult to explain. If the business requires a many-to-many relationship, model the bridge explicitly and verify how filters propagate."
+      ]
+    },
+    {
+      "heading": "Choose measures with clear denominators",
+      "paragraphs": [
+        "Attendance rate is not simply an average of daily attendance percentages if the number of eligible pupils varies. Aggregate attended and eligible pupil-days separately and divide the totals. Define how absences, holidays, unknown states and missing records affect the denominator.",
+        "A dashboard is only as trustworthy as the definition behind it. Reconcile totals to a reference source and test combinations of date, school and other filters. Verify that subtotals and grand totals express the intended calculation rather than just adding percentages."
+      ]
+    },
+    {
+      "heading": "Connect warehouse design to reporting",
+      "paragraphs": [
+        "The School Attendance Data Mart in this portfolio illustrates incremental fact loading and dimensional modeling with SQLite. The same conceptual separation can inform Power BI models, but this guide’s DAX example is illustrative and does not claim that the project ships a Power BI report."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "What is a fact table?",
+      "answer": "A table recording events or measurements at a defined grain, often with keys linking to descriptive dimensions."
+    },
+    {
+      "question": "What is a dimension table?",
+      "answer": "A table containing descriptive attributes used to filter, group and label facts, such as a date or school dimension."
+    },
+    {
+      "question": "Why use a star schema in Power BI?",
+      "answer": "It makes relationships and filtering easier to reason about and supports consistent reusable measures, when the grain and business rules are correct."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Microsoft Learn: star schema guidance",
+      "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
+    }
+  ],
+  "related": [
+    "incremental-loading",
+    "dbt-data-quality",
+    "bigquery-query-optimization"
+  ],
+  "links": [
+    {
+      "label": "School Attendance Data Mart",
+      "href": "/projects/school-attendance"
+    },
+    {
+      "label": "Analytics and BI résumé",
+      "href": "/resume"
+    }
+  ],
+  "example": {
+    "language": "DAX (illustrative measure)",
+    "code": "Attendance Rate =\nDIVIDE(\n    SUM(FactAttendance[AttendedFlag]),\n    SUM(FactAttendance[EligibleFlag])\n)",
+    "caption": "Assumes one record per pupil-school-day, validated flags and an agreed denominator."
+  }
+}

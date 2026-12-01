@@ -1,0 +1,84 @@
+{
+  "slug": "incremental-loading",
+  "title": "How to design an incremental ETL pipeline without missing data",
+  "category": "Data pipelines",
+  "description": "An incremental ETL pipeline processes new or changed records instead of reloading everything. Reliable designs define a stable key, a replay policy and a checkpoint that advances only after successful validation and loading.",
+  "answer": "An incremental ETL pipeline processes new or changed records instead of reloading everything. Reliable designs define a stable key, a replay policy and a checkpoint that advances only after successful validation and loading.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Start with the grain and the change signal",
+      "paragraphs": [
+        "Before selecting an incremental strategy, write down what one target row represents. In an attendance mart, a row might represent one pupil, one school and one date. A pupil identifier by itself cannot uniquely identify that grain.",
+        "A source update timestamp, ingestion sequence or change-data-capture offset can identify changed records. An event date is not necessarily an update timestamp: a correction to yesterday’s attendance can arrive today. If the source sends full snapshots, compare snapshots or reload affected partitions rather than assuming a strictly increasing date."
+      ]
+    },
+    {
+      "heading": "Separate extraction, staging and publication",
+      "paragraphs": [
+        "Retain recoverable source batches where retention and privacy rules permit. Validate identifiers and dates in staging, and deduplicate using a deterministic rule. When versions conflict, select the newest trustworthy version using an explicit tie-breaker; do not arbitrarily keep the first row.",
+        "Publish validated rows through an upsert, partition replacement or another destination-supported atomic pattern. Persist the successful checkpoint with the committed batch or make recovery from a checkpoint failure safe. The same input processed twice should produce the same business result."
+      ]
+    },
+    {
+      "heading": "Make late arrivals and backfills deliberate",
+      "paragraphs": [
+        "A lookback window reprocesses a recent interval to capture delayed updates. Its size should reflect observed delivery delays and the cost of rereading data. Older corrections require a separate targeted backfill, reconciliation process or change log. Deletions also need an explicit tombstone or snapshot comparison strategy.",
+        "The SQL sketch below assumes an update timestamp and a checkpoint supplied by the orchestrator. It intentionally overlaps the previous window. A stable target key and deterministic merge are still required; the filter alone is not an incremental pipeline."
+      ]
+    },
+    {
+      "heading": "Verify the result, not just the task status",
+      "paragraphs": [
+        "Reconcile input, accepted and rejected counts for each batch. Test uniqueness at the declared grain and compare totals with the source. Run a replay of the same batch, introduce a late correction, and simulate failure between the write and checkpoint update.",
+        "The portfolio’s School Attendance Data Mart uses daily CSV snapshots and a SQLite star schema. It is a useful example of the distinction between staging deduplication and incremental fact loading. The engineering lab demonstrates those concepts on synthetic records; the broader late-arrival strategy in this guide is a design recommendation, not a claim about that project."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "What is a watermark in ETL?",
+      "answer": "A watermark records progress through a source change stream or time range. It must be associated with successfully processed data, and its semantics must match the source."
+    },
+    {
+      "question": "Is incremental loading the same as append-only loading?",
+      "answer": "No. Append-only loading adds rows, while incremental loading may also update or delete existing target records."
+    },
+    {
+      "question": "When should I use a full refresh?",
+      "answer": "Use a full refresh when the dataset is small enough, the source cannot reliably identify changes, or a structural correction requires rebuilding the target."
+    }
+  ],
+  "sources": [
+    {
+      "title": "dbt incremental models",
+      "url": "https://docs.getdbt.com/docs/build/incremental-models"
+    },
+    {
+      "title": "Apache Airflow best practices",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
+    }
+  ],
+  "related": [
+    "pipeline-reliability",
+    "dbt-data-quality",
+    "star-schema-power-bi",
+    "airflow-ci-testing"
+  ],
+  "links": [
+    {
+      "label": "School Attendance Data Mart",
+      "href": "/projects/school-attendance"
+    },
+    {
+      "label": "Try the synthetic ETL lab",
+      "href": "/lab"
+    }
+  ],
+  "example": {
+    "language": "SQL (BigQuery example)",
+    "code": "SELECT pupil_id, school_id, attendance_date, updated_at, status\nFROM `example.raw.attendance`\nWHERE updated_at >= TIMESTAMP_SUB(@checkpoint, INTERVAL 2 DAY)\n  AND updated_at < @batch_end;",
+    "caption": "Illustrative extraction filter only; choose window and bounds based on source semantics."
+  }
+}
