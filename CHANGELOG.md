@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.0
+
+- Rebuilt the hero pipeline as a hybrid batch/streaming ELT architecture with independent ingestion paths, raw storage, staging, transformation, quality-gated publication and consumption.
+- Separated orchestration and monitoring from data movement; added animation pause and reduced-motion support.
+- Replaced the previous branding with the shared lowercase `similoluwa.` wordmark, matching favicon and social preview.
+- Retained existing projects, articles, knowledge resources and navigation.
+
 ## 2.2.0
 
 - Homepage anchor navigation for About, Projects and Credentials; new Home link.

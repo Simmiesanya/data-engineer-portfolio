@@ -1,8 +1,16 @@
-# Portfolio V2.2 — Consolidated refinement
+# Portfolio V2.3 — Production pipeline and personal branding
 
 ## Review locally
 
 Use the existing feature branch. Replace the source files with this repository, preserving `.git`, `.env.local` and your installed dependency lockfile if it matches package.json. Run `npm install` (no new packages were added), then `npm run dev`.
+
+### V2.3 architecture and branding
+
+The hero shows a representative hybrid batch/streaming ELT design, not a diagram of any confidential employer system. Cloud Composer orchestrates batch and warehouse tasks; Cloud Run jobs or Dataflow batch ingest batch sources into Cloud Storage, then load into BigQuery. Independently, Pub/Sub and Dataflow streaming write events into BigQuery using the Storage Write API. Raw warehouse data is staged and transformed with dbt/SQL; quality checks gate publication of curated marts. Failed checks halt promotion and alert operators. Monitoring and orchestration are operational layers, not data processing steps. Source ingestion checks can also occur upstream; the final gate is not the only possible quality control. The animation represents direction of data movement, not actual live traffic or a runtime execution trace. The pause control and reduced-motion preference disable moving packets.
+
+References: [Google Cloud orchestration](https://cloud.google.com/blog/topics/developers-practitioners/orchestrating-your-data-workloads-google-cloud/), [Pub/Sub to BigQuery using Dataflow](https://docs.cloud.google.com/dataflow/docs/guides/pubsub-bigquery-best-practices), [BigQuery ELT](https://docs.cloud.google.com/bigquery/docs/load-transform-export-intro).
+
+The header and footer share the lowercase `similoluwa.` wordmark. The favicon uses a compact `sim.` version. SEO identity remains Similoluwa Sanya. Dependencies and article publication states are unchanged.
 
 ### Content workflow
 

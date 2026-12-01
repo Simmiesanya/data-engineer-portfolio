@@ -29,7 +29,7 @@ test('professional headings and clean public copy',async({page})=>{
   await page.goto('/');
   for(const name of ['Engineering impact','Featured projects','Professional experience','Technical expertise','Professional credentials'])
     await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Data Pipeline Architecture'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Production Data Pipeline'})).toBeVisible();
   await expect(page.locator('main')).not.toContainText(/METRIC \/|NOT LIVE TELEMETRY|Built through practice|0[1-7] \/ IMPACT|Illustrative architecture/i);
   await page.goto('/resume');
   await expect(page.locator('main')).not.toContainText('Web-ready copies');
@@ -54,4 +54,22 @@ test('homepage navigation, link targets and knowledge references',async({page})=
   await page.getByRole('link',{name:'What is a data pipeline watermark?',exact:true}).click();
   await expect(page.getByRole('heading',{level:1})).toContainText('watermark');
   await expect(page.getByRole('link',{name:'Technical documentation'})).toHaveAttribute('target','_blank');
+});
+
+test('production pipeline and personal wordmark',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('header .brand')).toHaveText('similoluwa.');
+  await expect(page.locator('footer .brand')).toHaveText('similoluwa.');
+  const pipeline=page.getByRole('region',{name:'Production Data Pipeline'});
+  await expect(pipeline.locator('.flow-shared .flow-node strong')).toHaveText(['Raw warehouse','Staging','Transformation','Data quality gate','Serving layer','Consumption']);
+  await expect(pipeline.getByText('Cloud Pub/Sub',{exact:true})).toBeVisible();
+  await expect(pipeline.getByText('On failure: hold publication & alert')).toBeVisible();
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await pipeline.getByRole('button',{name:'Pause pipeline animation'}).click();
+  await expect(pipeline).toHaveClass(/flow-paused/);
+  await pipeline.getByRole('button',{name:'Resume pipeline animation'}).click();
+  await expect(pipeline).not.toHaveClass(/flow-paused/);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(pipeline.getByRole('button',{name:'Pause pipeline animation'})).toBeHidden();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
 });
