@@ -1,0 +1,84 @@
+{
+  "slug": "identity-first-cicd",
+  "title": "Keyless CI/CD for Google Cloud using GitHub Actions and Workload Identity Federation",
+  "category": "Cloud engineering",
+  "description": "Workload Identity Federation lets a trusted GitHub Actions workflow obtain short-lived Google Cloud credentials instead of storing a long-lived service-account key. Secure deployments also require narrow trust conditions, least-privilege permissions and environment-specific release controls.",
+  "answer": "Workload Identity Federation lets a trusted GitHub Actions workflow obtain short-lived Google Cloud credentials instead of storing a long-lived service-account key. Secure deployments also require narrow trust conditions, least-privilege permissions and environment-specific release controls.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Separate identity from authorization",
+      "paragraphs": [
+        "A deployment needs to prove which workload is running and what that workload is allowed to change. GitHub Actions can request an OpenID Connect token; Google Cloud can exchange a trusted external identity for credentials through federation. The token exchange does not itself grant unrestricted project access.",
+        "Use a workload identity pool and provider configured for the expected issuer. Restrict which organisation and repositories may federate, and where appropriate restrict trusted branches or environments. Prefer stable identifiers when supported. Validate attribute mappings against actual claims before granting access."
+      ]
+    },
+    {
+      "heading": "Give each environment its own deployment boundary",
+      "paragraphs": [
+        "A shared data platform may receive changes from many repositories. The deployment identity for one repository should not automatically be able to overwrite another team’s workflows. Separate development, QA and production permissions, using narrowly scoped service accounts or direct federation where supported.",
+        "Keep validation separate from release authorization. Pull requests can run SQL checks and DAG parsing without production credentials. A trusted release job should request the identity token only when needed, and production promotion should require appropriate review. Never treat an untrusted pull request as a privileged deployment context."
+      ]
+    },
+    {
+      "heading": "Build the release process around evidence",
+      "paragraphs": [
+        "Package the exact reviewed revision, validate configuration and deploy with a traceable revision identifier. Record the environment, artefact and outcome without logging credentials or sensitive configuration. Pin third-party actions to reviewed immutable revisions and update them through normal dependency review.",
+        "Test that an unauthorized repository or branch cannot obtain the same permissions. Check audit logs, verify that obsolete service-account keys have been revoked after migration, and document an emergency recovery path that does not depend on permanently privileged CI secrets."
+      ]
+    },
+    {
+      "heading": "Plan for rollback and shared ownership",
+      "paragraphs": [
+        "A successful identity exchange proves authentication, not application correctness. A release can still introduce a broken DAG or incompatible warehouse model. Preserve a known-good revision, define rollback responsibilities and account for data migrations that cannot be reversed by redeploying code alone.",
+        "The portfolio includes experience with secure cloud deployment architecture. This article explains a general reference design; it does not publish private employer IAM configurations, repository identifiers or production infrastructure details."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Does Workload Identity Federation replace IAM?",
+      "answer": "No. Federation establishes a trusted external identity; IAM still determines which resources and actions that identity can access."
+    },
+    {
+      "question": "Do I still need a service account?",
+      "answer": "Not always. Some services support direct access by federated principals; service-account impersonation is another supported pattern when needed."
+    },
+    {
+      "question": "Is keyless CI/CD automatically secure?",
+      "answer": "No. Incorrect trust conditions, excessive privileges or unsafe workflow triggers can still expose deployment capabilities."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google Cloud deployment pipeline federation",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines"
+    },
+    {
+      "title": "Google Cloud federation best practices",
+      "url": "https://docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation"
+    }
+  ],
+  "related": [
+    "pipeline-reliability",
+    "bigquery-query-optimization",
+    "dataflow-dataproc",
+    "terraform-data-engineering"
+  ],
+  "links": [
+    {
+      "label": "Professional experience",
+      "href": "/#experience"
+    },
+    {
+      "label": "Portfolio architecture",
+      "href": "/colophon"
+    }
+  ],
+  "example": {
+    "language": "YAML (permission fragment)",
+    "code": "permissions:\n  contents: read\n  id-token: write",
+    "caption": "For a trusted deployment job requiring an OIDC token; not a complete workflow or authorization policy."
+  }
+}

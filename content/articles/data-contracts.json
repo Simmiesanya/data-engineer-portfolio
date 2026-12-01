@@ -1,0 +1,72 @@
+{
+  "slug": "data-contracts",
+  "title": "Data contracts: defining reliable interfaces between teams",
+  "category": "Data quality",
+  "description": "A data contract defines the schema, meaning, quality expectations, ownership and change process of a dataset or event interface. It helps producers and consumers coordinate changes before data breaks downstream.",
+  "answer": "A data contract defines the schema, meaning, quality expectations, ownership and change process of a dataset or event interface. It helps producers and consumers coordinate changes before data breaks downstream.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Write the contract around a business object",
+      "paragraphs": [
+        "Name the dataset or event and define the grain, keys, types, allowed values and semantics. Include timezone, currency and units where applicable. Document freshness and completeness expectations in measurable terms: for example, a daily reporting dataset might be expected after a specific cutoff, with an explicit treatment of weekends. A field named amount does not tell a consumer whether it includes tax or which currency it uses."
+      ]
+    },
+    {
+      "heading": "Choose enforceable boundaries",
+      "paragraphs": [
+        "For warehouse models, use schema contracts and data tests appropriate to the engine. For APIs or messages, validate schema versions at publication or ingestion and maintain compatibility rules. A contract that lives only in a document can become stale; automate the checks that are feasible and assign ownership for semantics that require human agreement. Add clear diagnostics when a validation fails instead of quietly dropping unexpected events."
+      ]
+    },
+    {
+      "heading": "Treat evolution as a shared process",
+      "paragraphs": [
+        "Additive changes are often easier than removals or type changes, but strict consumers may still need coordination. Version breaking changes, publish a migration plan and keep old and new fields available during an agreed transition where feasible. Record which downstream reports depend on a field. A rollback must include data compatibility, not merely restoring the previous application version."
+      ]
+    },
+    {
+      "heading": "Operate the contract",
+      "paragraphs": [
+        "Track incidents by contract, monitor violations and review whether the published freshness and quality expectations still match actual needs. Give consumers a contact and an escalation path. Use synthetic boundary tests in CI and representative data tests at runtime. When designing a verification or reporting workflow, define the distinction between a raw submission and an approved record in the contract; they are different business states, not interchangeable copies."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Is a data contract the same as a schema?",
+      "answer": "No. Schema is one part; semantics, quality, ownership and evolution also matter."
+    },
+    {
+      "question": "Who owns the contract?",
+      "answer": "A named producer owner should coordinate with consumers and the platform team."
+    },
+    {
+      "question": "Can contracts prevent every incident?",
+      "answer": "No. They reduce interface ambiguity but still require monitoring, reconciliation and operational recovery."
+    }
+  ],
+  "sources": [
+    {
+      "title": "dbt model contracts",
+      "url": "https://docs.getdbt.com/docs/mesh/govern/model-contracts"
+    },
+    {
+      "title": "JSON Schema",
+      "url": "https://json-schema.org/"
+    }
+  ],
+  "related": [
+    "data-reconciliation",
+    "dbt-data-quality",
+    "pipeline-observability",
+    "schema-drift"
+  ],
+  "links": [
+    {
+      "label": "VERITAS Election Verification",
+      "href": "/projects/veritas"
+    }
+  ],
+  "example": null
+}

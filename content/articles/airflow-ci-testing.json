@@ -1,0 +1,72 @@
+{
+  "slug": "airflow-ci-testing",
+  "title": "Testing Apache Airflow DAGs before deployment",
+  "category": "Data pipelines",
+  "description": "Testing Airflow DAGs before deployment means checking imports, graph structure, task logic and integration behavior independently. Combine quick local checks with controlled environment tests to catch both syntax failures and production-specific configuration errors.",
+  "answer": "Testing Airflow DAGs before deployment means checking imports, graph structure, task logic and integration behavior independently. Combine quick local checks with controlled environment tests to catch both syntax failures and production-specific configuration errors.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Separate DAG definitions from business logic",
+      "paragraphs": [
+        "Keep the DAG focused on dependencies and scheduling; put transformations into ordinary Python modules or SQL files that can be tested without starting Airflow. Avoid network calls and expensive database reads at import time because the scheduler repeatedly parses DAG files. Make dependencies explicit and use environment-specific configuration rather than hardcoding production connections. Match the Airflow and provider versions used by the target environment."
+      ]
+    },
+    {
+      "heading": "Test graph and task contracts",
+      "paragraphs": [
+        "A DAG import test can detect missing packages, syntax errors and duplicate DAG identifiers. Assert important task dependencies and scheduling settings, especially when graph structure is generated dynamically. Unit-test transformation functions with synthetic inputs containing invalid records, duplicates and edge cases. For SQL, validate syntax against the target dialect and run representative model checks in a disposable dataset. A local import passing does not prove that credentials and network access work in production."
+      ]
+    },
+    {
+      "heading": "Run isolated integration checks",
+      "paragraphs": [
+        "Use a development or QA environment with scoped credentials and non-production data. Test time intervals, retries, failure propagation, catchup configuration and resource limits. Verify that re-running a task does not create duplicate records or overwrite unrelated partitions. Deliberately fail a downstream dependency and confirm the expected behavior. Test any assumptions about provider versions and executor configuration against the deployed platform."
+      ]
+    },
+    {
+      "heading": "Connect testing to release gates",
+      "paragraphs": [
+        "Require code review and successful automated checks before promoting DAGs. Use versioned artifacts or an explicit deployment manifest; verify which files and versions reached the environment. Monitor import errors and a representative workflow after deployment. Keep a clear rollback procedure that considers state and output compatibility. This is the same discipline that makes an incremental data mart maintainable as its pipeline evolves."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "What is a DAG import test?",
+      "answer": "A check that DAG files can be parsed and registered by the target Airflow environment."
+    },
+    {
+      "question": "Do I need a production scheduler for unit tests?",
+      "answer": "No. Isolate pure Python and SQL logic; use integration environments for scheduler behavior."
+    },
+    {
+      "question": "Should tests access production datasets?",
+      "answer": "Prefer scoped, isolated test datasets and representative synthetic fixtures."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Airflow best practices",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
+    },
+    {
+      "title": "Airflow CLI documentation",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/cli-and-env-variables-ref.html"
+    }
+  ],
+  "related": [
+    "api-ingestion-reliability",
+    "batch-vs-streaming",
+    "idempotent-pipelines",
+    "incremental-loading"
+  ],
+  "links": [
+    {
+      "label": "School Attendance Data Mart",
+      "href": "/projects/school-attendance"
+    }
+  ],
+  "example": null
+}

@@ -1,0 +1,1 @@
+export const siteUrl=(()=>{const raw=process.env.NEXT_PUBLIC_SITE_URL||process.env.VERCEL_PROJECT_PRODUCTION_URL;try{if(!raw)return null;const u=new URL(raw.startsWith('http')?raw:'https://'+raw);return ['http:','https:'].includes(u.protocol)?u.origin:null}catch{return null}})();

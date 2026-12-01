@@ -1,0 +1,83 @@
+{
+  "slug": "batch-vs-streaming",
+  "title": "Batch vs streaming data pipelines: when to use Airflow, Kafka or Pub/Sub",
+  "category": "Data pipelines",
+  "description": "Batch pipelines process bounded collections of data on a schedule or trigger. Streaming pipelines handle continuously arriving events. Choose according to acceptable latency, source semantics, operational cost and how the system must recover from duplicate or delayed data.",
+  "answer": "Batch pipelines process bounded collections of data on a schedule or trigger. Streaming pipelines handle continuously arriving events. Choose according to acceptable latency, source semantics, operational cost and how the system must recover from duplicate or delayed data.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Start with the consumer’s latency requirement",
+      "paragraphs": [
+        "A daily finance dashboard may need a reconciled dataset each morning, while a time-sensitive application may need updates within seconds. Start from the business freshness requirement rather than choosing a tool because it is popular. Micro-batching can offer a useful middle ground when small delays are acceptable.",
+        "Airflow is typically used to orchestrate bounded workflows. Kafka and Cloud Pub/Sub provide event transport and buffering rather than replacing every transformation or orchestration component. A streaming system also needs consumers, state or storage, and a strategy for publishing results."
+      ]
+    },
+    {
+      "heading": "Plan for duplicate and out-of-order events",
+      "paragraphs": [
+        "Many delivery configurations can deliver an event more than once. A consumer should use stable event identifiers, deterministic processing and a durable sink strategy. Acknowledge only when the required durable work has completed; define what happens if the process crashes between the write and acknowledgement.",
+        "Event time is when the underlying event happened; processing time is when the system handled it. A streaming window needs a policy for late events and corrections. Stronger delivery guarantees in one service do not automatically extend to an external sink or an entire distributed pipeline."
+      ]
+    },
+    {
+      "heading": "Build explicit failure and replay paths",
+      "paragraphs": [
+        "A malformed message should not block a subscription forever. Configure bounded redelivery and a dead-letter destination where supported, monitor it, and define a controlled replay after correction. A dead-letter topic is not a substitute for validating data or for preserving a sufficient replay horizon.",
+        "Batch workflows can often rerun a known interval, whereas streaming consumers typically recover through offsets, checkpoints or service-specific replay. Both approaches require retention rules and reconciliation against expected source activity."
+      ]
+    },
+    {
+      "heading": "Combine modes when they solve different problems",
+      "paragraphs": [
+        "Use streaming for fast operational signals and periodic batch reconciliation for completeness when that meets consumer needs. For example, provisional counts can update quickly while a validated reporting mart is rebuilt after late records arrive. Mark the difference clearly so consumers know which result is authoritative."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Is streaming always better than batch?",
+      "answer": "No. Streaming often increases operational complexity. Batch may be simpler and sufficient for workloads with relaxed latency needs."
+    },
+    {
+      "question": "Can Airflow replace Kafka or Pub/Sub?",
+      "answer": "They solve different problems. Airflow orchestrates workflows; Kafka and Pub/Sub transport events for consumers."
+    },
+    {
+      "question": "What is a dead-letter topic?",
+      "answer": "A destination for messages that cannot be processed after the configured delivery attempts, so failures can be investigated separately."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Apache Airflow best practices",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
+    },
+    {
+      "title": "Pub/Sub dead-letter topics",
+      "url": "https://docs.cloud.google.com/pubsub/docs/dead-letter-topics"
+    },
+    {
+      "title": "Pub/Sub retry policy",
+      "url": "https://docs.cloud.google.com/pubsub/docs/subscription-retry-policy"
+    }
+  ],
+  "related": [
+    "pipeline-reliability",
+    "api-ingestion-reliability",
+    "incremental-loading",
+    "airflow-ci-testing"
+  ],
+  "links": [
+    {
+      "label": "Data engineering experience",
+      "href": "/#experience"
+    },
+    {
+      "label": "FX Rates Monitoring Application",
+      "href": "/projects/fx-rates"
+    }
+  ],
+  "example": null
+}

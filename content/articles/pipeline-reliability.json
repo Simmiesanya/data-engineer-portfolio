@@ -1,0 +1,80 @@
+{
+  "slug": "pipeline-reliability",
+  "title": "How to build reliable Apache Airflow DAGs in production",
+  "category": "Data pipelines",
+  "description": "Reliable Airflow DAGs use bounded retries, idempotent tasks, explicit data intervals, validation gates and actionable monitoring. A successful orchestration run should mean the expected data is available, not merely that every task exited successfully.",
+  "answer": "Reliable Airflow DAGs use bounded retries, idempotent tasks, explicit data intervals, validation gates and actionable monitoring. A successful orchestration run should mean the expected data is available, not merely that every task exited successfully.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Design tasks around recoverable boundaries",
+      "paragraphs": [
+        "An Airflow task can be retried after a worker fails or a transient service outage. Treat each task as a recoverable operation. Read a specific input batch and write to a deterministic destination; avoid computing the input range from the current wall clock on every retry.",
+        "Do not expose a partially written table as complete. Stage output and promote it only when the destination supports the required atomicity, or use a batch manifest that downstream tasks can trust. Keep large data outside orchestration metadata; pass references rather than entire datasets between tasks."
+      ]
+    },
+    {
+      "heading": "Classify failures before choosing retries",
+      "paragraphs": [
+        "Network interruptions and temporary throttling often justify bounded exponential backoff. Invalid schemas, missing required fields and incorrect permissions usually require investigation instead of endless retries. Set task timeouts and use concurrency controls so one stalled dependency does not exhaust workers.",
+        "A retry policy is not a data quality policy. Define whether malformed records should quarantine an individual row, stop an entire batch or trigger a controlled degraded mode. Document the choice according to the impact on consumers."
+      ]
+    },
+    {
+      "heading": "Measure the data and the orchestration",
+      "paragraphs": [
+        "Task duration and failure count describe execution, but freshness and completeness describe the product delivered by that execution. Track expected versus observed batch size, maximum source timestamp, rejected rows and availability of the final table. Establish thresholds from business expectations rather than a single global number.",
+        "An alert should identify the affected dataset, interval, failure category and runbook. Recovery should distinguish a safe rerun from a correction requiring downstream recomputation. A backfill needs capacity limits and coordination with the regular schedule."
+      ]
+    },
+    {
+      "heading": "Test failure paths before release",
+      "paragraphs": [
+        "Use a small test dataset to prove that duplicate runs do not duplicate records. Inject a temporary upstream failure and verify recovery, then inject malformed data and check that it is handled according to policy. Test the deployment process in an environment that resembles production without copying sensitive records.",
+        "The School Attendance Data Mart illustrates scheduled snapshot processing. Its public case study and the synthetic lab offer approachable examples, while the production checklist here applies more generally to cloud-orchestrated pipelines."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "What makes an Airflow task idempotent?",
+      "answer": "Running it repeatedly for the same inputs has the same intended durable result, without unintended duplicates or cumulative side effects."
+    },
+    {
+      "question": "Should every failed Airflow task retry?",
+      "answer": "No. Retry transient failures with limits; route permanent errors to investigation or quarantine according to the data contract."
+    },
+    {
+      "question": "How do I monitor pipeline reliability?",
+      "answer": "Combine task status with freshness, completeness, quality, duration and downstream availability metrics."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Apache Airflow best practices",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
+    },
+    {
+      "title": "dbt source freshness",
+      "url": "https://docs.getdbt.com/reference/resource-configs/freshness"
+    }
+  ],
+  "related": [
+    "incremental-loading",
+    "dbt-data-quality",
+    "identity-first-cicd",
+    "airflow-ci-testing"
+  ],
+  "links": [
+    {
+      "label": "School Attendance Data Mart",
+      "href": "/projects/school-attendance"
+    },
+    {
+      "label": "Engineering lab",
+      "href": "/lab"
+    }
+  ],
+  "example": null
+}

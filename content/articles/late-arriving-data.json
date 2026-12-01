@@ -1,0 +1,72 @@
+{
+  "slug": "late-arriving-data",
+  "title": "Handling late-arriving data in incremental pipelines",
+  "category": "Data pipelines",
+  "description": "Late-arriving data is information that reaches the pipeline after the period it describes has already been processed. A robust pipeline separates event time from ingestion or update time, then deliberately reopens affected data.",
+  "answer": "Late-arriving data is information that reaches the pipeline after the period it describes has already been processed. A robust pipeline separates event time from ingestion or update time, then deliberately reopens affected data.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Distinguish the clocks",
+      "paragraphs": [
+        "Event time identifies when something happened; processing time identifies when the pipeline handled it. A pupil’s attendance might be corrected a week after the original school day. Filtering only on attendance date would miss that correction if the job has already passed it. Prefer a reliable source update sequence or timestamp. If timestamps have limited precision, use a stable secondary key or overlap reads to avoid dropping records at the boundary."
+      ]
+    },
+    {
+      "heading": "Choose the replay strategy",
+      "paragraphs": [
+        "A rolling lookback is simple when most corrections arrive within a known period. Re-read those partitions and merge deterministically using a stable key, or replace partitions when a complete snapshot is available. A longer lookback increases scan and compute cost, so choose it from measured lateness rather than convenience. Keep a separate correction path for events outside the window and handle deleted records explicitly through tombstones or snapshot comparison."
+      ]
+    },
+    {
+      "heading": "Handle downstream dependencies",
+      "paragraphs": [
+        "Late corrections can change summaries, dashboards and dimension joins. Identify which dates and business keys were affected and rebuild only the dependent outputs where possible. For a slowly changing dimension, join facts against the version valid on the event date rather than the latest label. Ensure publication is atomic or clearly versioned so a dashboard does not combine incompatible snapshots."
+      ]
+    },
+    {
+      "heading": "Measure and validate",
+      "paragraphs": [
+        "Maintain a lateness distribution, counts of corrections by event date and an audit of backfills. Test a correction that arrives inside the normal lookback and another outside it. Reconcile the corrected total against the source of record. Do not silently drop old corrections because the daily run is successful. In an attendance pipeline, replaying an affected date should replace the previous business result rather than increment attendance a second time."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Is a watermark an event date?",
+      "answer": "Not necessarily. A watermark must match the source change signal and the pipeline’s progress semantics."
+    },
+    {
+      "question": "How long should a lookback be?",
+      "answer": "Use observed delivery delays and the cost of rereading data; provide an explicit path for older corrections."
+    },
+    {
+      "question": "Do streaming windows solve all late data?",
+      "answer": "No. Allowed lateness and sink update behavior determine whether late events are accepted and reflected in results."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Apache Beam programming guide",
+      "url": "https://beam.apache.org/documentation/programming-guide/"
+    },
+    {
+      "title": "dbt incremental models",
+      "url": "https://docs.getdbt.com/docs/build/incremental-models"
+    }
+  ],
+  "related": [
+    "airflow-ci-testing",
+    "api-ingestion-reliability",
+    "batch-vs-streaming",
+    "idempotent-pipelines"
+  ],
+  "links": [
+    {
+      "label": "School Attendance Data Mart",
+      "href": "/projects/school-attendance"
+    }
+  ],
+  "example": null
+}

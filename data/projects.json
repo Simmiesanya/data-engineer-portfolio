@@ -1,0 +1,311 @@
+[
+  {
+    "slug": "veritas",
+    "title": "VERITAS — Election Verification System",
+    "description": "Election verification workflow that separates raw submissions, validation stages and approved results to improve traceability and reduce the risk of publishing unverified records.",
+    "category": "Engineering",
+    "tech": [
+      "Python",
+      "Google Cloud Run",
+      "Data validation",
+      "Data ingestion",
+      "Data provenance",
+      "Approval workflows",
+      "Real-time results"
+    ],
+    "links": [
+      {
+        "label": "Article / report",
+        "url": "https://medium.com/@simmiesanya76/veritas-election-verifictaion-system-17bc3507425c?sharedUserId=simmiesanya76"
+      },
+      {
+        "label": "Live demo",
+        "url": "https://dashboard-api-v3-330120131296.europe-west1.run.app/?election=1087"
+      }
+    ],
+    "featured": true,
+    "image": "/images/projects/veritas.png"
+  },
+  {
+    "slug": "fx-rates",
+    "title": "Naira Rates Tracker — FX Monitoring",
+    "description": "A live exchange-rate monitoring application with Python API ingestion, standardised rate outputs, invalid-payload checks and deployed monitoring.",
+    "category": "Engineering",
+    "tech": [
+      "Python",
+      "PostgreSQL",
+      "Supabase",
+      "Google Cloud Platform",
+      "Vercel",
+      "API ingestion",
+      "Data transformation",
+      "Payload validation",
+      "Retry handling"
+    ],
+    "links": [
+      {
+        "label": "Live demo",
+        "url": "https://www.nairaratestracker.online"
+      }
+    ],
+    "featured": true,
+    "image": "/images/projects/fx-rates.png"
+  },
+  {
+    "slug": "school-attendance",
+    "title": "School Attendance Data Mart",
+    "description": "An incremental ETL pipeline that ingests daily CSV snapshots into a SQLite star schema. Airflow orchestrates staging, deduplication, dimension and fact loading, and daily delta processing.",
+    "category": "Engineering",
+    "tech": [
+      "Apache Airflow",
+      "Python",
+      "SQL",
+      "SQLite",
+      "CSV",
+      "WSL2",
+      "Incremental ETL",
+      "Dimensional modelling",
+      "Star schema",
+      "Deduplication",
+      "Data validation",
+      "pandas",
+      "sqlite3",
+      "DB Browser for SQLite",
+      "Ubuntu"
+    ],
+    "links": [
+      {
+        "label": "Article / report",
+        "url": "https://medium.com/@simmiesanya76/building-a-scalable-school-attendance-data-mart-from-csvs-to-insights-with-airflow-and-dbt-91ba00cb7606"
+      },
+      {
+        "label": "Source code",
+        "url": "https://github.com/Simmiesanya/newglobe-pupil-datamart.git"
+      }
+    ],
+    "featured": true,
+    "image": "/images/projects/school-attendance.png"
+  },
+  {
+    "slug": "osimhen",
+    "title": "Victor Osimhen — Transfer Fit Analysis",
+    "description": "A comparative analysis of potential European destinations for Victor Osimhen, focusing on playing style and squad compatibility.",
+    "category": "Analytics",
+    "tech": [
+      "Football analytics",
+      "Comparative analysis",
+      "Player profiling",
+      "Data visualisation",
+      "Jupyter Notebook"
+    ],
+    "links": [
+      {
+        "label": "Article / report",
+        "url": "https://medium.com/@simmiesanya76/the-victor-osimhen-question-which-of-europes-heavyweight-does-he-fit-best-bb2d1205cf61"
+      },
+      {
+        "label": "Source code",
+        "url": "https://github.com/Simmiesanya/Victor-Osimhen-Transfer-Code.git"
+      }
+    ],
+    "featured": false,
+    "image": "/images/projects/osimhen.png"
+  },
+  {
+    "slug": "epl-transfers",
+    "title": "Premier League Transfer Expenditure (2012–2023)",
+    "description": "An analysis of a decade of transfer expenditure across six Premier League clubs, exploring the relationship between spending and sporting success.",
+    "category": "Analytics",
+    "tech": [
+      "Football analytics",
+      "Transfer expenditure",
+      "Longitudinal analysis",
+      "Comparative analysis",
+      "Data visualisation",
+      "Jupyter Notebook"
+    ],
+    "links": [
+      {
+        "label": "Article / report",
+        "url": "https://medium.com/@simmiesanya76/transfer-record-of-epl-top-6teams-2012-2013-2022-2023-c015be922db9"
+      },
+      {
+        "label": "Source code",
+        "url": "https://github.com/Simmiesanya/EPL-Transfers-12-13---22-23"
+      }
+    ],
+    "featured": false,
+    "image": "/images/projects/epl-transfers.png"
+  },
+  {
+    "slug": "epl-analysis",
+    "title": "Premier League Exploratory Analysis (2022–23)",
+    "description": "Exploratory analysis of the 2022–23 Premier League season through charts and comparative football statistics.",
+    "category": "Analytics",
+    "tech": [
+      "Python",
+      "Exploratory data analysis",
+      "Football statistics",
+      "Data visualisation",
+      "Jupyter Notebook"
+    ],
+    "links": [
+      {
+        "label": "Article / report",
+        "url": "https://medium.com/@simmiesanya76/2022-2023-epl-exploratory-analysis-e2bbd2d65fe1"
+      },
+      {
+        "label": "Source code",
+        "url": "https://github.com/Simmiesanya/Data-Analysis-Using-Python"
+      }
+    ],
+    "featured": false,
+    "image": "/images/projects/epl-analysis.png"
+  },
+  {
+    "slug": "world-cup",
+    "title": "FIFA World Cup 2022 — Tournament Analysis",
+    "description": "An exploratory review of the 2022 FIFA World Cup, comparing goalscorers, goalkeepers and tournament performance.",
+    "category": "Analytics",
+    "tech": [
+      "Football analytics",
+      "Exploratory data analysis",
+      "Player performance",
+      "Goalkeeping metrics",
+      "Data visualisation"
+    ],
+    "links": [
+      {
+        "label": "Article / report",
+        "url": "https://medium.com/@simmiesanya76/2022-world-cup-exploratory-analysis-3dff15154289"
+      }
+    ],
+    "featured": false,
+    "image": "/images/projects/world-cup.png"
+  },
+  {
+    "slug": "haaland",
+    "title": "Erling Haaland — The Exception",
+    "description": "A comparison of Erling Haaland’s opening eight Premier League matches with leading players in previous seasons, using Python for scraping and cleaning and Power BI for visualisation.",
+    "category": "Analytics",
+    "tech": [
+      "Python",
+      "Power BI",
+      "Web scraping",
+      "Data cleaning",
+      "Exploratory data analysis",
+      "Performance comparison"
+    ],
+    "links": [
+      {
+        "label": "Article / report",
+        "url": "https://medium.com/@simmiesanya76/erling-haaland-the-exception-a10aa7480acc"
+      },
+      {
+        "label": "Source code",
+        "url": "https://github.com/Simmiesanya/GettingFootballDataUsingPython/tree/main"
+      }
+    ],
+    "featured": false,
+    "image": "/images/projects/haaland.png"
+  },
+  {
+    "slug": "sentiment",
+    "title": "Sentiment Analysis — Thomas Tuchel’s Departure",
+    "description": "A natural-language processing analysis of social media reactions to Thomas Tuchel’s departure from Chelsea, with Python data preparation and Power BI visualisation.",
+    "category": "Analytics",
+    "tech": [
+      "Python",
+      "Natural language processing",
+      "Sentiment analysis",
+      "Web scraping",
+      "Text cleaning",
+      "Power BI",
+      "Data visualisation",
+      "RoBERTa"
+    ],
+    "links": [
+      {
+        "label": "Article / report",
+        "url": "https://medium.com/@simmiesanya76/sentiment-analysis-for-tweets-on-thomas-tuchels-dismissal-from-chelsea-205914e56a2b"
+      },
+      {
+        "label": "Source code",
+        "url": "https://github.com/Simmiesanya/Tweet-Scrape-and-Sentiment-Analysis"
+      }
+    ],
+    "featured": false,
+    "image": "/images/projects/sentiment.png"
+  },
+  {
+    "slug": "life-expectancy",
+    "title": "World Life Expectancy — Interactive Dashboard",
+    "description": "An interactive dashboard exploring life expectancy across years, countries, regions and continents, using Excel, Python and Tableau.",
+    "category": "BI",
+    "tech": [
+      "Microsoft Excel",
+      "Python",
+      "Tableau",
+      "Data mining",
+      "Data cleaning",
+      "Interactive dashboards",
+      "Trend analysis"
+    ],
+    "links": [
+      {
+        "label": "Article / report",
+        "url": "https://medium.com/@simmiesanya76/life-expectancy-data-visualization-91e9bdefcb9a"
+      },
+      {
+        "label": "Dashboard",
+        "url": "https://lnkd.in/dmYiS-9v"
+      }
+    ],
+    "featured": false,
+    "image": "/images/projects/life-expectancy.png"
+  },
+  {
+    "slug": "web-scraping",
+    "title": "Football Data Extraction with Beautiful Soup",
+    "description": "A Python web-scraping project that extracts Premier League football data from FBref using Beautiful Soup and HTML parsing.",
+    "category": "Engineering",
+    "tech": [
+      "Python",
+      "Beautiful Soup",
+      "HTML parsing",
+      "Web scraping",
+      "FBref",
+      "Tabular data extraction",
+      "Requests",
+      "pandas"
+    ],
+    "links": [
+      {
+        "label": "Source code",
+        "url": "https://github.com/Simmiesanya/GettingFootballDataUsingPython.git"
+      }
+    ],
+    "featured": false,
+    "image": "/images/projects/web-scraping.png"
+  },
+  {
+    "slug": "champions-league",
+    "title": "UEFA Champions League Analysis (2021–22)",
+    "description": "An exploratory visual analysis of the 2021–22 UEFA Champions League season, with a focus on tournament performance.",
+    "category": "BI",
+    "tech": [
+      "Football analytics",
+      "Exploratory data analysis",
+      "Tournament statistics",
+      "Data visualisation"
+    ],
+    "links": [
+      {
+        "label": "Article / report",
+        "url": "https://www.linkedin.com/posts/similoluwa-sanya-5295521a7_i-created-this-ucl-data-visualization-using-activity-6963803485184102401-1WU5?utm_source=share&utm_medium=member_desktop"
+      }
+    ],
+    "featured": false,
+    "image": "/images/projects/champions-league.png"
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "slug": "sql-window-functions",
+  "title": "SQL window functions for practical data engineering",
+  "category": "Analytics and BI",
+  "description": "SQL window functions calculate values across related rows while preserving individual row identity. They are useful for deduplication, ranking, running totals and detecting changes without collapsing the dataset into grouped aggregates.",
+  "answer": "SQL window functions calculate values across related rows while preserving individual row identity. They are useful for deduplication, ranking, running totals and detecting changes without collapsing the dataset into grouped aggregates.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Understand the window specification",
+      "paragraphs": [
+        "A window can define a partition, ordering and frame. PARTITION BY groups rows for the calculation without reducing them to one result row; ORDER BY defines sequence. Frames define which rows contribute to functions such as running SUM. The correct partition is a business decision: attendance changes should be grouped by the appropriate pupil, school and date grain, not merely by whichever identifier is convenient."
+      ]
+    },
+    {
+      "heading": "Deduplicate with a deterministic ordering",
+      "paragraphs": [
+        "ROW_NUMBER can select one candidate per business key when there are multiple versions. Order by a reliable update timestamp and include a stable tie-breaker, such as source sequence or ingestion identifier. If two records disagree with identical version information, flag the conflict instead of selecting an arbitrary record and claiming correctness. In databases without QUALIFY, filter row numbers in an outer query or CTE."
+      ]
+    },
+    {
+      "heading": "Analyze changes and running totals",
+      "paragraphs": [
+        "LAG and LEAD expose neighboring rows within the specified order. Compare successive exchange rates or detect status transitions, taking care with missing dates and duplicated timestamps. A running total can use SUM with an explicit ROWS frame; default frames differ by SQL engine and can group peers in ways that surprise readers. Make the ordering unique where deterministic sequencing matters and define null handling explicitly."
+      ]
+    },
+    {
+      "heading": "Validate and optimize",
+      "paragraphs": [
+        "Window functions often require sorting or shuffling, so test performance on representative partitions and avoid unnecessarily wide intermediate results. Compare output against small datasets with ties, nulls and boundary rows. Explain whether ranking should allow ties, as RANK and DENSE_RANK behave differently from ROW_NUMBER. In sports analytics, ranking players by performance requires comparable minutes and a defined tie policy; SQL syntax cannot resolve those statistical assumptions for you."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "What is the difference between GROUP BY and a window?",
+      "answer": "GROUP BY reduces rows to groups; a window calculates across groups while keeping individual rows."
+    },
+    {
+      "question": "How does RANK differ from DENSE_RANK?",
+      "answer": "RANK leaves gaps after ties; DENSE_RANK does not."
+    },
+    {
+      "question": "Why include a tie-breaker in ROW_NUMBER?",
+      "answer": "Without a deterministic ordering, equally ranked versions may be selected inconsistently."
+    }
+  ],
+  "sources": [
+    {
+      "title": "PostgreSQL window functions",
+      "url": "https://www.postgresql.org/docs/current/functions-window.html"
+    },
+    {
+      "title": "BigQuery window functions",
+      "url": "https://cloud.google.com/bigquery/docs/reference/standard-sql/window-functions"
+    }
+  ],
+  "related": [
+    "power-bi-measures",
+    "slowly-changing-dimensions"
+  ],
+  "links": [
+    {
+      "label": "School Attendance Data Mart",
+      "href": "/projects/school-attendance"
+    }
+  ],
+  "example": {
+    "language": "SQL",
+    "code": "WITH ranked AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY pupil_id, school_id, attendance_date\n    ORDER BY updated_at DESC, source_sequence DESC\n  ) AS rn FROM staging_attendance\n)\nSELECT * FROM ranked WHERE rn = 1;",
+    "caption": "Use trustworthy update and sequence fields; resolve conflicting ties explicitly."
+  }
+}

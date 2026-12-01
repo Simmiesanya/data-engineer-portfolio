@@ -1,0 +1,72 @@
+{
+  "slug": "data-reconciliation",
+  "title": "A practical guide to source-to-target data reconciliation",
+  "category": "Data quality",
+  "description": "Source-to-target reconciliation compares records and business measures across pipeline boundaries to detect loss, duplication and incorrect transformation. Counts are useful, but the comparison must reflect the intended business grain and rules.",
+  "answer": "Source-to-target reconciliation compares records and business measures across pipeline boundaries to detect loss, duplication and incorrect transformation. Counts are useful, but the comparison must reflect the intended business grain and rules.",
+  "publicationDate": null,
+  "updatedDate": null,
+  "sections": [
+    {
+      "heading": "Agree what should match",
+      "paragraphs": [
+        "Start with source and target scope: the same time interval, business population, version and timezone. A staging table may contain rejected rows that are intentionally absent from a fact table, so raw and target counts need not be identical. Document expected exclusions and aggregate definitions. For finance, compare totals in the same currency and precision; for attendance, compare counts at school and date grain."
+      ]
+    },
+    {
+      "heading": "Reconcile keys as well as totals",
+      "paragraphs": [
+        "Compare unique keys, missing keys, duplicate keys and totals across relevant partitions. Two rows can cancel each other in a sum, so equal totals do not prove correctness. Use a full outer join or paired anti-joins to identify keys present on only one side. Preserve a reason code for intentional exclusions and validate that accepted plus rejected records reconcile with the ingested batch after deduplication rules are applied."
+      ]
+    },
+    {
+      "heading": "Handle differences deliberately",
+      "paragraphs": [
+        "Separate a genuine data loss from an expected timing mismatch. Late arrivals, source edits and different snapshot cutoffs can create transient differences. Use a tolerance only when the business rule permits it and document what happens outside the tolerance. Store a small reconciliation record with run ID, comparison scope, counts, totals and failure reason. Avoid storing personal records in monitoring tables when aggregate values suffice."
+      ]
+    },
+    {
+      "heading": "Make failures actionable",
+      "paragraphs": [
+        "Define the owner and the decision to block or warn before publishing. A missing key in a financial fact table may warrant stopping release; a minor freshness delay could raise an alert without blocking yesterday’s valid data. Test intentional discrepancies in a non-production dataset. The verification workflow in VERITAS and the attendance data mart both illustrate why separating raw, validated and published data makes discrepancies easier to diagnose."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Is matching row count enough?",
+      "answer": "No. It misses changed values, offsetting duplicates and missing keys."
+    },
+    {
+      "question": "What is an acceptable tolerance?",
+      "answer": "A tolerance comes from business rules and numeric precision, not an arbitrary percentage."
+    },
+    {
+      "question": "Should a failed reconciliation block all outputs?",
+      "answer": "Only the affected outputs should be blocked when isolation is possible; define severity and ownership explicitly."
+    }
+  ],
+  "sources": [
+    {
+      "title": "dbt data tests",
+      "url": "https://docs.getdbt.com/docs/build/data-tests"
+    },
+    {
+      "title": "BigQuery query syntax",
+      "url": "https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax"
+    }
+  ],
+  "related": [
+    "data-contracts",
+    "dbt-data-quality",
+    "pipeline-observability",
+    "schema-drift"
+  ],
+  "links": [
+    {
+      "label": "VERITAS Election Verification",
+      "href": "/projects/veritas"
+    }
+  ],
+  "example": null
+}
